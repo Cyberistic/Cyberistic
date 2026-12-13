@@ -1240,22 +1240,27 @@
     </g>
   </g>
 
-  <!-- 2. ZOTE THE MIGHTY (clean unbroken twin curved horns, scowl & sculpted Life Ender nail!) -->
+  <!-- 2. ZOTE / KNIGHT (clean unbroken twin curved horns, scowl & sculpted Pure Nail in foreground!) -->
   <g transform="translate(142, 314)">
     <g class="zote-actor">
-      <!-- Life Ender (carved broad chipped shellwood nail with wrapped hilt) -->
-      <g transform="translate(12, 20) rotate(-36)">
-        <!-- Handle & pommel -->
-        <rect x="-8" y="-1.8" width="9" height="3.6" rx="1" fill="#57534e" stroke="#292524" stroke-width="0.6"/>
-        <ellipse cx="-8.5" cy="0" rx="2" ry="2.4" fill="#78716c"/>
-        <!-- Cross-collar -->
-        <rect x="0.5" y="-4" width="2.5" height="8" rx="0.8" fill="#a8a29e" stroke="#44403c" stroke-width="0.6"/>
-        <!-- Chipped broad blade -->
-        <path d="M 3 -3.4 L 16 -2.6 L 17.5 -0.8 L 19.5 -2.2 L 28 -1.4 L 33 0 L 28 1.5 L 14 2.4 L 12 0.8 L 10 2.8 L 3 3.4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.65"/>
-        <line x1="4" y1="0" x2="29" y2="0" stroke="#64748b" stroke-width="0.65"/>
-      </g>
       <!-- Zote's tattered dark grey cloak -->
       <path d="M -5 20 C -11 29, -13 38, -13 44 L -5 41 L 1 46 L 7 41 L 13 44 L 14 36 C 14 28, 11 22, 8 20 Z" fill="#1e2636" stroke="#475569" stroke-width="0.9"/>
+      <!-- Iconic Hollow Knight Pure Nail / Needle held in foreground -->
+      <g transform="translate(8, 29) rotate(-32)">
+        <!-- Wrapped dark grip & sculpted teardrop pommel -->
+        <path d="M -11 0 C -10 -3, -6 -3.2, -4 -1.6 L -4 1.6 C -6 3.2, -10 3, -11 0 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+        <rect x="-4.5" y="-1.9" width="7.5" height="3.8" rx="0.9" fill="#334155" stroke="#1e293b" stroke-width="0.6"/>
+        <!-- Flared Hallownest Pure Nail cross-guard -->
+        <path d="M 2.5 -5.4 L 5.8 -3.6 L 5.8 3.6 L 2.5 5.4 L 3.8 0 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.65"/>
+        <!-- Long tapered dual-bevel Pure Nail blade with ornate Hallownest fuller -->
+        <polygon points="5.5,-3.8 46,0 5.5,0" fill="url(#needleUpper)"/>
+        <polygon points="5.5,0 46,0 5.5,3.8" fill="url(#needleLower)"/>
+        <path d="M 5.5 -3.8 L 46 0 L 5.5 3.8 Z" fill="none" stroke="#94a3b8" stroke-opacity="0.85" stroke-width="0.65"/>
+        <!-- Ornate engraved spiral / fuller lines on Pure Nail -->
+        <line x1="7" y1="0" x2="38" y2="0" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.75"/>
+        <path d="M 9 -1.5 Q 13 -2.2 17 -1.1 M 9 1.5 Q 13 2.2 17 1.1" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="0.65"/>
+        <circle cx="46" cy="0" r="1.4" fill="#ffffff" filter="url(#softGlow)"/>
+      </g>
       <!-- Zote's clean unbroken Hollow Knight vessel mask with smooth curved forked horns -->
       <path d="
         M -12 3

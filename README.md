@@ -28,7 +28,6 @@
 ### AI & Crypto
 - [**tinykev**](https://github.com/Cyberistic/tinykev) — Kev decision models on tinygrad Metal UIR kernels (~20ms)
 - [**superkevin**](https://github.com/Cyberistic/superkevin) — VS Code autocomplete, background Chat & Agent routing powered by `tinykev`
-- [**offline-quran-validation**](https://github.com/Cyberistic/offline-quran-validation) — Offline Quran verse recognition from recitation audio
 - [**ZKP-IoT-Anon-Command-Auth**](https://github.com/Cyberistic/ZKP-IoT-Anon-Command-Auth) — Anonymous IoT command auth with Zero-Knowledge Proofs
 
 <div align="center">

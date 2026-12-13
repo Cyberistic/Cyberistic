@@ -161,12 +161,12 @@ def calc_normal(px: float, py: float, pz: float, mouth_open: float) -> tuple[flo
 
 
 def render_frame(frame_idx: int) -> list[list[tuple[str, str]]]:
-    """Raymarch one high-res 3D ASCII frame of Zote spinning & crying like donut.c."""
+    """Raymarch one high-res 3D ASCII frame of Zote swaying front-facing & crying like donut.c."""
     t = frame_idx / NUM_FRAMES
-    # True 360-degree donut.c turntable spin (slightly eased to linger on his glorious scowling face!)
-    yaw = 2.0 * math.pi * t - 0.28 * math.sin(2.0 * math.pi * t)
-    # Gentle sobbing pitch bob
-    pitch = 0.09 * math.sin(4.0 * math.pi * t) + 0.05
+    # Smooth 3D front-facing pendulum sweep (-42 deg <-> +42 deg) — full 3D depth without turning his back!
+    yaw = 0.74 * math.sin(2.0 * math.pi * t)
+    # Gentle sobbing pitch nod
+    pitch = 0.08 * math.sin(4.0 * math.pi * t) + 0.05
     mouth_open = 0.5 + 0.5 * math.sin(6.0 * math.pi * t)
 
     cy, sy = math.cos(yaw), math.sin(yaw)
