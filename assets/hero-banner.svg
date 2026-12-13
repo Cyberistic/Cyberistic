@@ -1,44 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" width="900" height="245" role="img" aria-label="Cyberistic — Code to live and live to code">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 212" width="900" height="212" role="img" aria-label="Cyberistic">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#07090f"/>
-      <stop offset="55%" stop-color="#0b0f1a"/>
-      <stop offset="100%" stop-color="#070a12"/>
+      <stop offset="0%" stop-color="#070a0f"/>
+      <stop offset="55%" stop-color="#0b111a"/>
+      <stop offset="100%" stop-color="#070b11"/>
     </linearGradient>
-    <radialGradient id="soulAura" cx="50%" cy="38%" r="45%">
-      <stop offset="0%" stop-color="#5cc8ff" stop-opacity="0.16"/>
-      <stop offset="45%" stop-color="#6366f1" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#07090f" stop-opacity="0"/>
+    <radialGradient id="moonAura" cx="50%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.16"/>
+      <stop offset="38%" stop-color="#34d399" stop-opacity="0.09"/>
+      <stop offset="72%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070a0f" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="voidCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#eef5ff" stop-opacity="0.95"/>
-      <stop offset="60%" stop-color="#93c5fd" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    <radialGradient id="paleMoon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#cbd5e1" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="bladeL" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5cc8ff" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#cbd5e1" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#eef5ff" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0.95"/>
     </linearGradient>
     <linearGradient id="bladeR" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#5cc8ff" stop-opacity="0"/>
-      <stop offset="65%" stop-color="#cbd5e1" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#eef5ff" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0.95"/>
     </linearGradient>
     <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="70%" stop-color="#dce7f7"/>
-      <stop offset="100%" stop-color="#a8bdd9"/>
+      <stop offset="72%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#b4c4d8"/>
+    </linearGradient>
+    <linearGradient id="silkRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
     </linearGradient>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feGaussianBlur stdDeviation="5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -50,163 +55,147 @@
     .title {
       font-family: 'Cinzel', 'Didot', 'Bodoni MT', 'Palatino Linotype', Georgia, serif;
       font-weight: 700;
-      letter-spacing: 13px;
-      fill: #eef4ff;
-    }
-    .subtitle {
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      letter-spacing: 2.2px;
-      fill: #94a9c9;
-    }
-    .tags {
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 2px;
-      fill: #6f86ab;
+      letter-spacing: 14px;
+      fill: #f1f5f9;
     }
     .rune {
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 12px;
-      fill: #5cc8ff;
-      opacity: 0.22;
+      fill: #6ee7b7;
+      opacity: 0.24;
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
-    @keyframes pulseAura {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-    @keyframes driftUp1 {
-      0% { transform: translate(0, 14px); opacity: 0; }
-      20% { opacity: 0.7; }
-      80% { opacity: 0.5; }
-      100% { transform: translate(-8px, -48px); opacity: 0; }
-    }
-    @keyframes driftUp2 {
-      0% { transform: translate(0, 18px); opacity: 0; }
-      25% { opacity: 0.65; }
-      85% { opacity: 0.35; }
-      100% { transform: translate(10px, -55px); opacity: 0; }
+    @keyframes swayVine {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
     }
     @keyframes runePulse {
-      0%, 100% { opacity: 0.14; }
-      50% { opacity: 0.42; }
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.44; }
     }
-    @keyframes eyeShimmer {
-      0%, 92%, 100% { transform: scaleY(1); }
-      96% { transform: scaleY(0.12); }
+    @keyframes sporeDrift {
+      0% { transform: translate(0, 14px); opacity: 0; }
+      25% { opacity: 0.75; }
+      80% { opacity: 0.4; }
+      100% { transform: translate(7px, -44px); opacity: 0; }
     }
-    .vessel { animation: floatSlow 5.2s ease-in-out infinite; }
-    .aura { animation: pulseAura 4.6s ease-in-out infinite; }
-    .mote-a { animation: driftUp1 6.5s ease-in-out infinite; }
-    .mote-b { animation: driftUp2 7.8s ease-in-out infinite; }
-    .mote-c { animation: driftUp1 5.4s ease-in-out infinite 1.8s; }
-    .mote-d { animation: driftUp2 6.8s ease-in-out infinite 2.9s; }
-    .mote-e { animation: driftUp1 8.2s ease-in-out infinite 0.7s; }
-    .mote-f { animation: driftUp2 5.9s ease-in-out infinite 3.5s; }
-    .r1 { animation: runePulse 4.8s ease-in-out infinite; }
-    .r2 { animation: runePulse 5.6s ease-in-out infinite 1.4s; }
-    .r3 { animation: runePulse 6.2s ease-in-out infinite 2.7s; }
-    .eyes { transform-box: fill-box; transform-origin: center; animation: eyeShimmer 7.5s ease-in-out infinite; }
+    .crest { animation: floatSlow 5s ease-in-out infinite; }
+    .vine-l { transform-box: fill-box; transform-origin: top left; animation: swayVine 5.4s ease-in-out infinite; }
+    .vine-r { transform-box: fill-box; transform-origin: top right; animation: swayVine 6.1s ease-in-out infinite 0.8s; }
+    .r1 { animation: runePulse 4.6s ease-in-out infinite; }
+    .r2 { animation: runePulse 5.4s ease-in-out infinite 1.3s; }
+    .r3 { animation: runePulse 6.0s ease-in-out infinite 2.5s; }
+    .sp1 { animation: sporeDrift 6.2s ease-in-out infinite; }
+    .sp2 { animation: sporeDrift 7.4s ease-in-out infinite 1.8s; }
+    .sp3 { animation: sporeDrift 5.8s ease-in-out infinite 3.1s; }
   </style>
 
   <!-- Outer obsidian tablet -->
-  <rect x="2" y="2" width="896" height="241" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="9" y="9" width="882" height="227" rx="10" fill="none" stroke="#334155" stroke-width="0.7" stroke-opacity="0.65"/>
+  <rect x="2" y="2" width="896" height="208" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="9" y="9" width="882" height="194" rx="10" fill="none" stroke="#2c3e50" stroke-width="0.7" stroke-opacity="0.65"/>
 
-  <!-- Abyssal glow backdrop -->
-  <ellipse cx="450" cy="96" rx="340" ry="105" fill="url(#soulAura)" class="aura"/>
+  <!-- Soft atmospheric moon & silk aura -->
+  <ellipse cx="450" cy="86" rx="340" ry="96" fill="url(#moonAura)"/>
 
-  <!-- Subtle Hallownest arched geometric tracery -->
-  <g stroke="#334155" stroke-opacity="0.35" fill="none" stroke-width="0.9">
-    <path d="M 150 236 C 150 92, 265 24, 450 24 C 635 24, 750 92, 750 236"/>
-    <path d="M 215 236 C 215 118, 305 46, 450 46 C 595 46, 685 118, 685 236" stroke-dasharray="3 5"/>
-    <circle cx="450" cy="70" r="46" stroke-opacity="0.28"/>
-    <circle cx="450" cy="70" r="62" stroke-opacity="0.16" stroke-dasharray="2 6"/>
+  <!-- Hallownest / Pharloom stone arch -->
+  <g stroke="#293845" stroke-opacity="0.45" fill="none" stroke-width="0.9">
+    <path d="M 160 203 C 160 76, 270 18, 450 18 C 630 18, 740 76, 740 203"/>
+    <path d="M 225 203 C 225 100, 312 38, 450 38 C 588 38, 675 100, 675 203" stroke-dasharray="3 5"/>
   </g>
 
-  <!-- Ornate Hallownest corner flourishes -->
-  <g stroke="#64748b" stroke-opacity="0.55" fill="none" stroke-width="1.1">
-    <path d="M 22 44 L 22 22 L 44 22 M 22 22 L 32 32"/>
-    <path d="M 878 44 L 878 22 L 856 22 M 878 22 L 868 32"/>
-    <path d="M 22 201 L 22 223 L 44 223 M 22 223 L 32 213"/>
-    <path d="M 878 201 L 878 223 L 856 223 M 878 223 L 868 213"/>
+  <!-- Hanging Greenpath / Pharloom Vines framing top corners -->
+  <g class="vine-l" fill="none" stroke-linecap="round">
+    <path d="M 24 10 C 30 42, 42 58, 36 96" stroke="#164e3f" stroke-width="2"/>
+    <path d="M 48 10 C 56 36, 52 54, 64 78" stroke="#1e6b54" stroke-width="1.5"/>
+    <path d="M 86 10 C 84 28, 94 40, 90 54" stroke="#155e49" stroke-width="1.3"/>
+    <ellipse cx="32" cy="48" rx="6" ry="2.5" transform="rotate(-28 32 48)" fill="#1f7a5c"/>
+    <ellipse cx="41" cy="70" rx="5.5" ry="2.3" transform="rotate(24 41 70)" fill="#2a9d76"/>
+    <ellipse cx="56" cy="50" rx="5" ry="2.1" transform="rotate(32 56 50)" fill="#1f7a5c"/>
+    <circle cx="36" cy="98" r="2.2" fill="#6ee7b7" opacity="0.7" filter="url(#glow)"/>
+  </g>
+  <g class="vine-r" fill="none" stroke-linecap="round">
+    <path d="M 876 10 C 870 42, 858 58, 864 96" stroke="#164e3f" stroke-width="2"/>
+    <path d="M 852 10 C 844 36, 848 54, 836 78" stroke="#1e6b54" stroke-width="1.5"/>
+    <path d="M 814 10 C 816 28, 806 40, 810 54" stroke="#155e49" stroke-width="1.3"/>
+    <ellipse cx="868" cy="48" rx="6" ry="2.5" transform="rotate(28 868 48)" fill="#1f7a5c"/>
+    <ellipse cx="859" cy="70" rx="5.5" ry="2.3" transform="rotate(-24 859 70)" fill="#2a9d76"/>
+    <ellipse cx="844" cy="50" rx="5" ry="2.1" transform="rotate(-32 844 50)" fill="#1f7a5c"/>
+    <circle cx="864" cy="98" r="2.2" fill="#6ee7b7" opacity="0.7" filter="url(#glow)"/>
   </g>
 
-  <!-- Inferred technical runes floating in the Abyss -->
-  <text x="72" y="72" class="rune r1">∀x ⊢ P(x)</text>
-  <text x="110" y="138" class="rune r2">λ.bend</text>
-  <text x="64" y="192" class="rune r3">UIR::Metal</text>
-  <text x="760" y="74" class="rune r2">Effect.gen</text>
-  <text x="742" y="140" class="rune r3">GPUI × UI</text>
-  <text x="772" y="192" class="rune r1">jj::CoW</text>
-  <text x="205" y="54" class="rune r3">ZKP</text>
-  <text x="665" y="54" class="rune r1">Lean 4</text>
+  <!-- Only the floating technical runes -->
+  <text x="92" y="64" class="rune r1">∀x ⊢ P(x)</text>
+  <text x="122" y="122" class="rune r2">λ.bend</text>
+  <text x="74" y="176" class="rune r3">UIR::Metal</text>
+  <text x="218" y="48" class="rune r3">ZKP</text>
+  <text x="652" y="48" class="rune r1">Lean 4</text>
+  <text x="740" y="66" class="rune r2">Effect.gen</text>
+  <text x="728" y="122" class="rune r3">GPUI × UI</text>
+  <text x="756" y="176" class="rune r1">jj::CoW</text>
 
-  <!-- Drifting Pale Soul & Void Motes -->
-  <g fill="#e0f2fe" filter="url(#glow)">
-    <circle cx="290" cy="150" r="1.8" class="mote-a"/>
-    <circle cx="345" cy="120" r="1.3" class="mote-b"/>
-    <circle cx="555" cy="145" r="1.9" class="mote-c"/>
-    <circle cx="615" cy="118" r="1.4" class="mote-d"/>
-    <circle cx="408" cy="112" r="1.5" class="mote-e"/>
-    <circle cx="496" cy="108" r="1.6" class="mote-f"/>
+  <!-- Drifting Moss Spores & Crimson Silk Sparks -->
+  <g filter="url(#glow)">
+    <circle cx="290" cy="148" r="1.7" fill="#6ee7b7" class="sp1"/>
+    <circle cx="362" cy="116" r="1.4" fill="#fda4af" class="sp2"/>
+    <circle cx="545" cy="128" r="1.5" fill="#6ee7b7" class="sp3"/>
+    <circle cx="618" cy="145" r="1.7" fill="#fda4af" class="sp1"/>
   </g>
 
-  <!-- Centerpiece: Hollow Knight Vessel Crest -->
+  <!-- Centerpiece Crest: Pale Moon + Bat Emblem + Hornet (Silksong) Needle & Mask + Zote Flank -->
   <g transform="translate(450, 68)">
-    <g class="vessel">
-    <!-- Soft Soul Halo -->
-    <circle cx="0" cy="2" r="32" fill="url(#voidCore)" opacity="0.22"/>
-    <!-- Crossed Pure Nails behind mask -->
-    <g stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" opacity="0.72">
-      <line x1="-38" y1="20" x2="36" y2="-22"/>
-      <line x1="38" y1="20" x2="-36" y2="-22"/>
-      <path d="M -30 15 L -25 22 M 30 15 L 25 22" stroke="#cbd5e1" stroke-width="1.4"/>
-    </g>
-    <!-- Void Wisps below mask -->
-    <path d="M -11 22 C -14 31, -8 35, -4 30 C -2 36, 3 36, 5 30 C 9 35, 14 31, 11 22 Z" fill="#090d16" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="0.8"/>
-    <!-- Iconic Twin-Horned Pale Vessel Shell -->
+    <!-- Luminous Pale Moon -->
+    <circle cx="0" cy="2" r="44" fill="url(#paleMoon)"/>
+
+    <!-- Iconic Bat Silhouette spanning the moon -->
     <path d="
-      M 0 -10
-      C -6 -10, -11 -14, -14 -22
-      C -16 -27, -15 -34, -10 -37
-      C -13 -31, -11 -24, -7 -21
-      C -11 -28, -21 -27, -23 -16
-      C -25 -5, -22 10, -15 18
-      C -9 24, 9 24, 15 18
-      C 22 10, 25 -5, 23 -16
-      C 21 -27, 11 -28, 7 -21
-      C 11 -24, 13 -31, 10 -37
-      C 15 -34, 16 -27, 14 -22
-      C 11 -14, 6 -10, 0 -10 Z"
-      fill="url(#shellGrad)" stroke="#0f172a" stroke-width="1.2" filter="url(#softGlow)"/>
-    <!-- Hollow Void Eyes -->
-    <g class="eyes">
-      <ellipse cx="-8.5" cy="5.5" rx="4.4" ry="5.6" fill="#05070c"/>
-      <ellipse cx="8.5" cy="5.5" rx="4.4" ry="5.6" fill="#05070c"/>
-      <circle cx="-9.5" cy="3.6" r="1" fill="#7dd3fc" opacity="0.55"/>
-      <circle cx="7.5" cy="3.6" r="1" fill="#7dd3fc" opacity="0.55"/>
-    </g>
+      M 0 -22
+      L -3 -16 L -5 -20 L -7 -12
+      C -15 -14, -26 -24, -40 -26
+      C -34 -16, -34 -6, -45 2
+      C -33 -1, -24 2, -21 10
+      C -15 3, -7 4, 0 13
+      C 7 4, 15 3, 21 10
+      C 24 2, 33 -1, 45 2
+      C 34 -6, 34 -16, 40 -26
+      C 26 -24, 15 -14, 7 -12
+      L 5 -20 L 3 -16 Z"
+      fill="#090d14" stroke="#64748b" stroke-opacity="0.45" stroke-width="0.9"/>
+
+    <g class="crest">
+      <!-- Hornet's Needle & Flowing Silk Thread -->
+      <path d="M -46 18 L 40 -24 L 45 -25 L 42 -20 L -43 22 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+      <circle cx="-44" cy="20" r="3.4" fill="none" stroke="#e2e8f0" stroke-width="1.3"/>
+      <path d="M -47 22 C -62 28, -56 4, -74 10" fill="none" stroke="#fda4af" stroke-width="1" stroke-opacity="0.7"/>
+
+      <!-- Hornet (Silksong) Crimson Cloak & Iconic Swept Crescent Horns -->
+      <path d="M -13 15 L -22 36 L -8 30 L 0 36 L 8 30 L 22 36 L 13 15 Z" fill="url(#silkRed)" stroke="#fda4af" stroke-opacity="0.4" stroke-width="0.8"/>
+      <path d="
+        M 0 -5
+        C -6 -7, -11 -16, -15 -34
+        C -19 -20, -21 -5, -17 9
+        C -13 20, -5 24, 0 24
+        C 5 24, 13 20, 17 9
+        C 21 -5, 19 -20, 15 -34
+        C 11 -16, 6 -7, 0 -5 Z"
+        fill="url(#shellGrad)" stroke="#0f172a" stroke-width="1.1" filter="url(#softGlow)"/>
+      <!-- Hornet's sleek slanted dark eyes -->
+      <path d="M -11 7 Q -6 4 -3 11 Q -8 14 -11 7 Z" fill="#05070c"/>
+      <path d="M 11 7 Q 6 4 3 11 Q 8 14 11 7 Z" fill="#05070c"/>
     </g>
   </g>
 
   <!-- Title -->
-  <text x="456" y="148" text-anchor="middle" font-size="34" class="title" filter="url(#glow)">CYBERISTIC</text>
+  <text x="457" y="156" text-anchor="middle" font-size="35" class="title" filter="url(#glow)">CYBERISTIC</text>
 
-  <!-- Hallownest Nail Divider under title -->
-  <g transform="translate(450, 166)">
-    <rect x="-225" y="-0.7" width="211" height="1.4" fill="url(#bladeL)"/>
-    <rect x="14" y="-0.7" width="211" height="1.4" fill="url(#bladeR)"/>
-    <polygon points="0,-5 6,0 0,5 -6,0" fill="#eef5ff" filter="url(#glow)"/>
-    <circle cx="-225" cy="0" r="1.6" fill="#5cc8ff" opacity="0.65"/>
-    <circle cx="225" cy="0" r="1.6" fill="#5cc8ff" opacity="0.65"/>
+  <!-- Silksong Needle Divider -->
+  <g transform="translate(450, 176)">
+    <rect x="-230" y="-0.7" width="216" height="1.4" fill="url(#bladeL)"/>
+    <rect x="14" y="-0.7" width="216" height="1.4" fill="url(#bladeR)"/>
+    <polygon points="0,-5 6,0 0,5 -6,0" fill="#ffe4e6" filter="url(#glow)"/>
+    <circle cx="-230" cy="0" r="1.7" fill="#6ee7b7" opacity="0.7"/>
+    <circle cx="230" cy="0" r="1.7" fill="#6ee7b7" opacity="0.7"/>
   </g>
-
-  <!-- Bio & Inferred Interests Strip -->
-  <text x="450" y="191" text-anchor="middle" class="subtitle">Code to live and live to code. :)</text>
-  <text x="450" y="216" text-anchor="middle" class="tags">GPU UI  ·  FORMAL VERIFICATION  ·  COMPILERS  ·  TINYGRAD  ·  EFFECT-TS  ·  RUST  ·  ODIN</text>
 </svg>

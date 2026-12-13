@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Generate Cyberistic's animated Hollow Knight Shade Lord contribution graph SVG.
+Generate Cyberistic's animated Hollow Knight / Silksong / Zote / Batman contribution graph SVG.
 
 Reads a GitHub GraphQL contributionCalendar JSON payload (or fetches live via `gh api graphql`)
-and builds a 100% pure-SVG + CSS-animated diorama where every real contribution cell
-detaches from the 53x7 GitHub calendar, swarms into the towering Shade Lord of Hallownest,
-faces off against The Knight's Pure Nail slash, and shatters back into the activity chart.
+and builds a 100% pure-SVG + CSS-animated Greenpath / Pharloom diorama where every real
+contribution cell detaches from the 53x7 GitHub calendar, swarms into the towering Shade Lord,
+faces off against Batman (Batarang), Hornet from Silksong (Needle & Silk Slash), and Zote the
+Mighty (Life Ender), and shatters back into the activity chart.
 """
 
 from __future__ import annotations
@@ -18,13 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# 28x23 Shade Lord silhouette mosaic (~310 solid pixels + ~55 orbiting Soul motes = 365 days!)
-# Legend:
-#   '.' = empty
-#   'H' = Sweeping Abyssal Crown Horns (grand outer horns + fierce inner spikes)
-#   'E' = Blazing Pure-White Shade Lord Eyes (3 fierce pairs)
-#   'B' = Towering Void Carapace & Tattered Mantle
-#   'C' = Outstretched Void Claws
+# 28x23 Shade Lord silhouette mosaic (340 solid pixels + 25 orbiting spores = 365 days!)
 SHADE_LORD_GRID = [
     "...HH..................HH...",
     "..HHH......H....H......HHH..",
@@ -51,7 +46,6 @@ SHADE_LORD_GRID = [
     "...B.......B....B.......B...",
 ]
 
-# Orbiting Soul/Void mote coordinates (grid-relative) for leftover / low-activity cells
 AURA_RING_OFFSETS = [
     (-3, 2), (30, 2), (-4, 7), (31, 7), (-5, 13), (32, 13), (-3, 18), (30, 18),
     (1, -2), (8, -2), (14, -3), (20, -2), (26, -2),
@@ -63,18 +57,15 @@ AURA_RING_OFFSETS = [
     (0, 5), (27, 5), (0, 19), (27, 19), (4, 24), (23, 24),
     (13, -4), (9, -3), (18, -3), (-5, 2), (32, 2), (-5, 19), (32, 19),
     (-8, 11), (35, 11), (-3, 23), (30, 23), (12, 26), (15, 26),
-    (-1, 8), (28, 8), (-1, 16), (28, 16), (6, -2), (21, -2),
-    (-3, 5), (30, 5), (-3, 15), (30, 15), (8, 25), (19, 25),
-    (-4, 14), (31, 14), (-2, 24), (29, 24), (11, -4), (16, -4),
-    (-7, 5), (34, 5), (-7, 17), (34, 17), (3, -2), (24, -2),
 ]
 
+# Lush Greenpath / Moss Grotto contribution palette (classic GitHub green reimagined!)
 LEVEL_TO_COLOR = {
-    "NONE": "#131926",
-    "FIRST_QUARTILE": "#1b3b5a",
-    "SECOND_QUARTILE": "#256d96",
-    "THIRD_QUARTILE": "#52c4ff",
-    "FOURTH_QUARTILE": "#eef6ff",
+    "NONE": "#101b1a",
+    "FIRST_QUARTILE": "#134235",
+    "SECOND_QUARTILE": "#197558",
+    "THIRD_QUARTILE": "#34d399",
+    "FOURTH_QUARTILE": "#ecfdf5",
 }
 
 LEVEL_RANK = {
@@ -87,19 +78,19 @@ LEVEL_RANK = {
 
 # Target fill color once morphed into the Shade Lord
 TARGET_COLOR = {
-    "E": "#38bdf8",      # Glowing Lifeblood eye-socket aura behind crisp white vector eyes
-    "H": "#1a2540",      # Deep Abyssal obsidian horns with indigo sheen
-    "C": "#152038",      # Shadow claws
-    "B": "#11182c",      # Core Void carapace
-    "S": "#5cc8ff",      # Orbiting Lifeblood/Soul motes
+    "E": "#6ee7b7",      # Luminous backlight behind razor-sharp white Shade Lord eyes
+    "H": "#162136",      # Deep Abyssal obsidian horns
+    "C": "#121c30",      # Outstretched shadow claws
+    "B": "#0e1626",      # Void carapace
+    "S": "#6ee7b7",      # Orbiting moss/soul spores
 }
 
 TARGET_STROKE = {
-    "E": "#e0f2fe",
-    "H": "#5c7cfa",
-    "C": "#38bdf8",
-    "B": "#2b3d63",
-    "S": "#e0f2fe",
+    "E": "#ecfdf5",
+    "H": "#4f6df5",
+    "C": "#34d399",
+    "B": "#263854",
+    "S": "#a7f3d0",
 }
 
 GRAPHQL_QUERY = """
@@ -150,13 +141,11 @@ def extract_calendar(payload: dict[str, Any]) -> tuple[int, list[dict[str, Any]]
 
 
 def build_shade_targets() -> dict[str, list[tuple[float, float]]]:
-    """Return target (x, y) screen coordinates grouped by Shade Lord body part."""
     grid_h = len(SHADE_LORD_GRID)
     grid_w = len(SHADE_LORD_GRID[0])
-    # Position Shade Lord on the right-center of the 900x400 canvas
-    step = 11.2
-    origin_x = 576.0 - (grid_w * step) / 2.0
-    origin_y = 196.0 - (grid_h * step) / 2.0
+    step = 11.0
+    origin_x = 602.0 - (grid_w * step) / 2.0
+    origin_y = 198.0 - (grid_h * step) / 2.0
 
     groups: dict[str, list[tuple[float, float]]] = {"E": [], "H": [], "C": [], "B": [], "S": []}
     for r, line in enumerate(SHADE_LORD_GRID):
@@ -182,8 +171,6 @@ def assign_cells_to_targets(
     grid_step_x: float,
     grid_step_y: float,
 ) -> list[dict[str, Any]]:
-    """Assign each real contribution day to a specific pixel in the Shade Lord."""
-    # Sort days by activity descending so brightest commits power the eyes, horns, and claws
     ranked = sorted(
         cells,
         key=lambda d: (LEVEL_RANK.get(d["level"], 0), d["count"], d["col"]),
@@ -202,8 +189,6 @@ def assign_cells_to_targets(
         chunk = ranked[cursor : cursor + take]
         cursor += take
 
-        # Sort both chunk and target points spatially by angle around centroid
-        # so cells flow smoothly like liquid void without chaotic cross-screen tangle
         if part != "S":
             chunk_sorted = sorted(chunk, key=lambda d: (d["col"], d["row"]))
             pts_sorted = sorted(pts[:take], key=lambda p: (p[0], p[1]))
@@ -223,15 +208,14 @@ def assign_cells_to_targets(
                 "part": part,
             })
 
-    # If there are still leftover days (e.g. leap year > available aura offsets), wrap into extra aura
     extra_idx = 0
     while cursor < len(ranked):
         cell = ranked[cursor]
         cursor += 1
-        angle = (extra_idx * 2.39996)  # golden angle
+        angle = extra_idx * 2.39996
         radius = 152.0 + (extra_idx % 4) * 14.0
-        tx = 572.0 + math.cos(angle) * radius * 1.15
-        ty = 196.0 + math.sin(angle) * radius * 0.85
+        tx = 602.0 + math.cos(angle) * radius * 1.1
+        ty = 198.0 + math.sin(angle) * radius * 0.82
         sx = grid_origin_x + cell["col"] * grid_step_x
         sy = grid_origin_y + cell["row"] * grid_step_y
         assigned.append({
@@ -249,27 +233,25 @@ def assign_cells_to_targets(
 
 def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     width = 900
-    height = 400
-    duration = 16.0  # seconds
+    height = 410
+    duration = 16.0
 
-    # Calendar layout: 53 weeks centered cleanly on canvas
+    # Calendar layout centered nicely above the mossy grotto floor
     num_cols = max((c["col"] for c in cells), default=52) + 1
     cell_size = 11.0
-    step_x = 14.4
-    step_y = 14.4
+    step_x = 14.3
+    step_y = 14.3
     cal_w = (num_cols - 1) * step_x + cell_size
-    cal_h = 6 * step_y + cell_size
-    grid_ox = (width - cal_w) / 2.0
-    grid_oy = 154.0
+    grid_ox = (width - cal_w) / 2.0 + 16.0  # slight shift right to clear Batman's ruin pillar
+    grid_oy = 116.0
 
     targets = build_shade_targets()
     assigned = assign_cells_to_targets(cells, targets, grid_ox, grid_oy, step_x, step_y)
 
-    # Sort rendering order so eyes and soul motes draw on top of the void body
     z_order = {"S": 0, "B": 1, "C": 2, "H": 3, "E": 4}
     assigned.sort(key=lambda item: (z_order[item["part"]], item["col"], item["row"]))
 
-    # Month labels across the 53 weeks
+    # Minimal month labels only (fade out when Shade Lord awakens)
     month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     seen_months: set[tuple[int, int]] = set()
     month_labels_svg: list[str] = []
@@ -282,13 +264,12 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
         if ym not in seen_months:
             seen_months.add(ym)
             lx = grid_ox + c["col"] * step_x
-            if lx - last_label_x >= 26.0 and lx <= width - 75.0:
+            if lx - last_label_x >= 26.0 and lx <= width - 55.0:
                 month_labels_svg.append(
                     f'<text x="{lx:.1f}" y="{grid_oy - 10:.1f}" class="cal-label">{month_names[ym[1] - 1]}</text>'
                 )
                 last_label_x = lx
 
-    # Generate per-cell CSS keyframes + rect elements
     css_rules: list[str] = []
     rects_svg: list[str] = []
 
@@ -302,26 +283,23 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
         dx = tx - cx
         dy = ty - cy
         part = item["part"]
-        start_fill = LEVEL_TO_COLOR.get(item["level"], "#131926")
+        start_fill = LEVEL_TO_COLOR.get(item["level"], "#101b1a")
         end_fill = TARGET_COLOR[part]
 
-        # Deterministic gentle curve midpoint & stagger
-        stagger = ((item["col"] * 7 + item["row"] * 13) % 29) / 29.0  # 0..1
-        t_start = 20.5 + stagger * 4.5          # 20.5% - 25.0%
-        t_mid = t_start + 5.5                   # 26.0% - 30.5%
-        t_arrive = 33.0 + stagger * 4.5         # 33.0% - 37.5%
-        t_hold_end = 71.5 + stagger * 2.0       # 71.5% - 73.5%
-        t_scatter = t_hold_end + 3.2            # 74.7% - 76.7%
-        t_return = 84.5 + stagger * 4.0         # 84.5% - 88.5%
+        stagger = ((item["col"] * 7 + item["row"] * 13) % 29) / 29.0
+        t_start = 20.5 + stagger * 4.5
+        t_mid = t_start + 5.5
+        t_arrive = 33.0 + stagger * 4.5
+        t_hold_end = 71.5 + stagger * 2.0
+        t_scatter = t_hold_end + 3.2
+        t_return = 84.5 + stagger * 4.0
 
-        # Midpoint arc offset (swirls gracefully inward/upward)
         angle = math.atan2(dy, dx) + (0.65 if idx % 2 == 0 else -0.65)
         dist = math.hypot(dx, dy)
         arc = min(56.0, dist * 0.22)
         mx = dx * 0.52 + math.cos(angle) * arc
         my = dy * 0.52 + math.sin(angle) * arc - 14.0
 
-        # Subtle breathing hover offset during boss hold
         bob_y = -4.0 if part in ("H", "E") else (-2.5 if part == "B" else -5.0)
         if part == "S":
             bob_x = 6.0 if idx % 2 == 0 else -6.0
@@ -329,39 +307,35 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
         else:
             bob_x = 0.0
 
-        # Shatter burst vector right when the Knight's Pure Nail hits (~71-75%)
-        vx = tx - 572.0
-        vy = ty - 196.0
+        vx = tx - 602.0
+        vy = ty - 198.0
         vlen = math.hypot(vx, vy) or 1.0
         burst_mag = 22.0 + (idx % 5) * 9.0
         bx = dx + (vx / vlen) * burst_mag
         by = dy + (vy / vlen) * burst_mag
 
-        # Scale in monster form (tight mosaic tiles, soft cyan eye glow, tiny motes for S)
         if part == "S":
             s_end = 0.36 if item["level"] == "NONE" else 0.48
             op_end = 0.52 if item["level"] == "NONE" else 0.88
         elif part == "E":
-            s_end = 0.62
-            op_end = 0.55
+            s_end = 0.60
+            op_end = 0.52
         else:
             s_end = 0.96
             op_end = 0.98
 
-        # Initial tremor offset
         trem_x = 2.0 if idx % 2 == 0 else -2.0
         trem_y = -1.8 if idx % 3 == 0 else 1.8
 
-        # Compact single-line keyframe for minimal SVG size & 100% browser support
         kf = (
             f"@keyframes m{idx}{{"
             f"0%,{t_start - 1.5:.1f}%{{transform:translate(0,0) scale(1);fill:{start_fill};opacity:1}}"
             f"{t_start:.1f}%{{transform:translate({trem_x:.1f}px,{trem_y:.1f}px) scale(1.06);fill:{start_fill};opacity:1}}"
-            f"{t_mid:.1f}%{{transform:translate({mx:.1f}px,{my:.1f}px) scale(0.76);fill:#4ea8de;opacity:0.92}}"
+            f"{t_mid:.1f}%{{transform:translate({mx:.1f}px,{my:.1f}px) scale(0.76);fill:#34d399;opacity:0.92}}"
             f"{t_arrive:.1f}%{{transform:translate({dx:.1f}px,{dy:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
             f"54%{{transform:translate({dx + bob_x:.1f}px,{dy + bob_y:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
             f"{t_hold_end:.1f}%{{transform:translate({dx:.1f}px,{dy:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
-            f"{t_scatter:.1f}%{{transform:translate({bx:.1f}px,{by:.1f}px) scale(0.68);fill:#e0f2fe;opacity:0.95}}"
+            f"{t_scatter:.1f}%{{transform:translate({bx:.1f}px,{by:.1f}px) scale(0.68);fill:#ffe4e6;opacity:0.95}}"
             f"{t_return:.1f}%,100%{{transform:translate(0,0) scale(1);fill:{start_fill};opacity:1}}"
             f"}}"
         )
@@ -381,60 +355,80 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     all_rects = "\n    ".join(rects_svg)
     all_months = "\n    ".join(month_labels_svg)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Hollow Knight Shade Lord animated GitHub contribution graph ({commits_fmt} contributions)">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Hollow Knight Silksong, Zote, and Batman vs Shade Lord contribution graph ({commits_fmt})">
   <defs>
-    <linearGradient id="slabBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#06080e"/>
-      <stop offset="50%" stop-color="#0a0e18"/>
-      <stop offset="100%" stop-color="#06080f"/>
+    <linearGradient id="grottoBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060c0e"/>
+      <stop offset="52%" stop-color="#0a1417"/>
+      <stop offset="100%" stop-color="#060d0e"/>
     </linearGradient>
+    <radialGradient id="canopyMist" cx="35%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#064e3b" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#060c0e" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="abyssRift" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-      <stop offset="40%" stop-color="#4f46e5" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="42%" stop-color="#4f46e5" stop-opacity="0.16"/>
       <stop offset="78%" stop-color="#0b1120" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#06080e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060c0e" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="soulBurstGrad" cx="50%" cy="50%" r="50%">
+    <radialGradient id="silkBurstGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="38%" stop-color="#7dd3fc" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#fda4af" stop-opacity="0.6"/>
+      <stop offset="72%" stop-color="#6ee7b7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="slashGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.85"/>
+    <linearGradient id="silkSlashGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#fda4af" stop-opacity="0.88"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="bossLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#94a3b8" stop-opacity="0.65"/>
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#94a3b8" stop-opacity="0.6"/>
       <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.95"/>
-      <stop offset="75%" stop-color="#94a3b8" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="75%" stop-color="#94a3b8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#141c2f"/>
-      <stop offset="100%" stop-color="#070a12"/>
+    <linearGradient id="mossGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11382c"/>
+      <stop offset="45%" stop-color="#0b231d"/>
+      <stop offset="100%" stop-color="#061210"/>
     </linearGradient>
-    <linearGradient id="knightShell" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="pillarStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#121e24"/>
+      <stop offset="60%" stop-color="#1c2b33"/>
+      <stop offset="100%" stop-color="#0e171c"/>
+    </linearGradient>
+    <linearGradient id="shellPale" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#cbd5e1"/>
     </linearGradient>
+    <linearGradient id="hornetRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="batCape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </linearGradient>
     <filter id="eyeGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="3.8" result="b"/>
+      <feGaussianBlur stdDeviation="3.6" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <filter id="slashGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feGaussianBlur stdDeviation="4" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="softHalo" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <filter id="softGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
@@ -443,41 +437,24 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
   </defs>
 
   <style>
-    .hud-left {{
+    .hud-count {{
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 10.5px;
-      letter-spacing: 2.2px;
-      fill: #7f95b8;
-    }}
-    .hud-right {{
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 1.6px;
-      fill: #94a9c9;
+      letter-spacing: 1.8px;
+      fill: #6ee7b7;
+      opacity: 0.55;
     }}
     .cal-label {{
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 9.5px;
-      fill: #5d7294;
-    }}
-    .boss-eyebrow {{
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 9.5px;
-      letter-spacing: 3.5px;
-      fill: #7dd3fc;
+      fill: #52796f;
     }}
     .boss-title {{
       font-family: 'Cinzel', 'Didot', 'Palatino Linotype', Georgia, serif;
       font-weight: 700;
-      font-size: 27px;
-      letter-spacing: 5.5px;
+      font-size: 26px;
+      letter-spacing: 6px;
       fill: #f1f5f9;
-    }}
-    .boss-sub {{
-      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-      font-size: 11px;
-      letter-spacing: 2.4px;
-      fill: #94a3b8;
     }}
     .phase-cal {{
       animation: calFade {duration:.1f}s ease-in-out infinite;
@@ -488,16 +465,30 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     }}
     .phase-eyes {{
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
       animation: eyesAwaken {duration:.1f}s ease-in-out infinite;
     }}
     .phase-rift {{
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
       animation: riftExpand {duration:.1f}s ease-in-out infinite;
     }}
+    .vine-sway-a {{
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: swayA 5.2s ease-in-out infinite;
+    }}
+    .vine-sway-b {{
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: swayB 6.4s ease-in-out infinite;
+    }}
+    .fern-sway {{
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: swayA 4.6s ease-in-out infinite;
+    }}
+    .spore-a {{ animation: sporeUp 6.5s ease-in-out infinite; }}
+    .spore-b {{ animation: sporeUp 8.0s ease-in-out infinite 2.1s; }}
+    .spore-c {{ animation: sporeUp 7.2s ease-in-out infinite 3.8s; }}
     .tendril-l {{
       transform-box: fill-box;
       transform-origin: right bottom;
@@ -508,26 +499,36 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
       transform-origin: left bottom;
       animation: writheR 3.6s ease-in-out infinite;
     }}
-    .knight-actor {{
-      animation: knightBattle {duration:.1f}s ease-in-out infinite;
-    }}
-    .knight-nail {{
+    .bat-cape {{
       transform-box: fill-box;
-      transform-origin: 20% 70%;
-      animation: nailSwing {duration:.1f}s ease-in-out infinite;
+      transform-origin: top center;
+      animation: capeRipple 3.8s ease-in-out infinite;
     }}
-    .soul-wave {{
+    .batarang-throw {{
       opacity: 0;
-      animation: soulProjectile {duration:.1f}s ease-out infinite;
+      animation: batarangArc {duration:.1f}s linear infinite;
+    }}
+    .batarang-spin {{
+      animation: spinFast 0.35s linear infinite;
+    }}
+    .hornet-actor {{
+      animation: hornetStrike {duration:.1f}s ease-in-out infinite;
+    }}
+    .hornet-needle {{
+      transform-box: fill-box;
+      transform-origin: 20% 60%;
+      animation: needleThrust {duration:.1f}s ease-in-out infinite;
+    }}
+    .silk-wave {{
+      opacity: 0;
+      animation: silkProjectile {duration:.1f}s ease-out infinite;
+    }}
+    .zote-actor {{
+      animation: zoteHeroics {duration:.1f}s ease-in-out infinite;
     }}
     .impact-flash {{
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
       animation: impactBurst {duration:.1f}s ease-out infinite;
-    }}
-    .lantern-glow {{
-      animation: lanternPulse 3.2s ease-in-out infinite;
     }}
 
     @keyframes calFade {{
@@ -553,6 +554,20 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
       35%, 68% {{ opacity: 1; transform: scale(1.06); }}
       76%, 100% {{ opacity: 0; transform: scale(0.45); }}
     }}
+    @keyframes swayA {{
+      0%, 100% {{ transform: rotate(-2.5deg); }}
+      50% {{ transform: rotate(2.8deg); }}
+    }}
+    @keyframes swayB {{
+      0%, 100% {{ transform: rotate(2.2deg); }}
+      50% {{ transform: rotate(-2.6deg); }}
+    }}
+    @keyframes sporeUp {{
+      0% {{ transform: translate(0, 12px); opacity: 0; }}
+      22% {{ opacity: 0.8; }}
+      80% {{ opacity: 0.45; }}
+      100% {{ transform: translate(10px, -62px); opacity: 0; }}
+    }}
     @keyframes writheL {{
       0%, 100% {{ transform: rotate(-4deg) skewX(-2deg); }}
       50% {{ transform: rotate(5deg) skewX(3deg); }}
@@ -561,197 +576,344 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
       0%, 100% {{ transform: rotate(4deg) skewX(2deg); }}
       50% {{ transform: rotate(-5deg) skewX(-3deg); }}
     }}
-    @keyframes knightBattle {{
+    @keyframes capeRipple {{
+      0%, 100% {{ transform: skewX(-2deg) scaleX(1); }}
+      50% {{ transform: skewX(3.5deg) scaleX(1.04); }}
+    }}
+    @keyframes spinFast {{
+      from {{ transform: rotate(0deg); }}
+      to {{ transform: rotate(360deg); }}
+    }}
+    @keyframes batarangArc {{
+      0%, 58% {{ opacity: 0; transform: translate(0px, 0px) scale(0.85); }}
+      60% {{ opacity: 1; transform: translate(55px, -74px) scale(1); }}
+      65% {{ opacity: 1; transform: translate(275px, -138px) scale(1.1); }}
+      69% {{ opacity: 1; transform: translate(490px, -46px) scale(1.04); }}
+      72%, 100% {{ opacity: 0; transform: translate(535px, -30px) scale(0.6); }}
+    }}
+    @keyframes hornetStrike {{
       0%, 24% {{ transform: translate(0px, 0px); }}
-      36%, 56% {{ transform: translate(24px, -2px); }}
-      61% {{ transform: translate(62px, -8px); }}
-      65% {{ transform: translate(44px, 0px); }}
+      36%, 56% {{ transform: translate(22px, -3px); }}
+      61% {{ transform: translate(78px, -18px); }}
+      66% {{ transform: translate(46px, 0px); }}
       78%, 100% {{ transform: translate(0px, 0px); }}
     }}
-    @keyframes nailSwing {{
+    @keyframes needleThrust {{
       0%, 35% {{ transform: rotate(0deg); }}
-      40%, 57% {{ transform: rotate(-18deg); }}
-      61% {{ transform: rotate(52deg); }}
-      67% {{ transform: rotate(12deg); }}
+      40%, 57% {{ transform: rotate(-16deg); }}
+      61% {{ transform: rotate(34deg); }}
+      67% {{ transform: rotate(8deg); }}
       78%, 100% {{ transform: rotate(0deg); }}
     }}
-    @keyframes soulProjectile {{
-      0%, 59% {{ opacity: 0; transform: translate(0px, 0px) scale(0.5); }}
-      61% {{ opacity: 1; transform: translate(35px, -18px) scale(1); }}
-      68% {{ opacity: 1; transform: translate(325px, -68px) scale(1.25); }}
-      72%, 100% {{ opacity: 0; transform: translate(375px, -78px) scale(1.5); }}
+    @keyframes silkProjectile {{
+      0%, 59% {{ opacity: 0; transform: translate(0px, 0px) scale(0.45); }}
+      61% {{ opacity: 1; transform: translate(36px, -22px) scale(1); }}
+      68% {{ opacity: 1; transform: translate(310px, -82px) scale(1.22); }}
+      72%, 100% {{ opacity: 0; transform: translate(365px, -96px) scale(1.45); }}
+    }}
+    @keyframes zoteHeroics {{
+      0%, 36% {{ transform: translate(0px, 0px) rotate(0deg); }}
+      44% {{ transform: translate(4px, -6px) rotate(6deg); }}
+      50% {{ transform: translate(4px, 0px) rotate(-4deg); }}
+      59% {{ transform: translate(12px, -18px) rotate(-22deg); }}
+      64% {{ transform: translate(-8px, -4px) rotate(14deg); }}
+      69% {{ transform: translate(0px, 0px) rotate(0deg); }}
+      100% {{ transform: translate(0px, 0px) rotate(0deg); }}
     }}
     @keyframes impactBurst {{
       0%, 67% {{ opacity: 0; transform: scale(0.2); }}
-      70% {{ opacity: 0.95; transform: scale(1.15); }}
+      70% {{ opacity: 0.96; transform: scale(1.15); }}
       75% {{ opacity: 0.45; transform: scale(1.75); }}
       80%, 100% {{ opacity: 0; transform: scale(2.1); }}
-    }}
-    @keyframes lanternPulse {{
-      0%, 100% {{ opacity: 0.55; }}
-      50% {{ opacity: 0.95; }}
     }}
 
     {all_css}
   </style>
 
-  <!-- Outer Hallownest Slate Frame -->
-  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="14" fill="url(#slabBg)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="9" y="9" width="{width - 18}" height="{height - 18}" rx="10" fill="none" stroke="#334155" stroke-width="0.7" stroke-opacity="0.6"/>
+  <!-- Outer Greenpath / Moss Grotto Frame -->
+  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="14" fill="url(#grottoBg)" stroke="#1b3430" stroke-width="1.5"/>
+  <rect x="9" y="9" width="{width - 18}" height="{height - 18}" rx="10" fill="none" stroke="#22453d" stroke-width="0.75" stroke-opacity="0.65"/>
 
-  <!-- Subtle Abyssal Background Columns & Arch -->
-  <g stroke="#1e293b" stroke-opacity="0.42" fill="none" stroke-width="1">
-    <path d="M 48 360 L 48 56 C 48 44, 58 38, 70 38"/>
-    <path d="M 852 360 L 852 56 C 852 44, 842 38, 830 38"/>
-    <line x1="28" y1="48" x2="872" y2="48" stroke-opacity="0.35"/>
+  <!-- Soft Emerald Canopy Mist -->
+  <ellipse cx="320" cy="110" rx="420" ry="180" fill="url(#canopyMist)"/>
+
+  <!-- Minimal Contribution Count Top-Right -->
+  <text x="802" y="28" text-anchor="end" class="hud-count">{commits_fmt}</text>
+
+  <!-- LUSH OVERHEAD HANGING VINES & LUMINOUS GREENPATH / SILKSONG FLORA -->
+  <g class="vine-sway-a" fill="none" stroke-linecap="round">
+    <path d="M 38 10 C 44 46, 26 78, 36 126" stroke="#134e3e" stroke-width="2.6"/>
+    <path d="M 78 10 C 86 40, 74 68, 84 96" stroke="#1b6b53" stroke-width="1.9"/>
+    <path d="M 142 10 C 136 38, 150 56, 144 82" stroke="#155e49" stroke-width="1.6"/>
+    <path d="M 218 10 C 224 28, 214 44, 222 64" stroke="#145342" stroke-width="1.4"/>
+    <ellipse cx="35" cy="48" rx="7.5" ry="3" transform="rotate(-30 35 48)" fill="#1c7c5d"/>
+    <ellipse cx="42" cy="76" rx="7" ry="2.8" transform="rotate(24 42 76)" fill="#229671"/>
+    <ellipse cx="31" cy="102" rx="6.5" ry="2.6" transform="rotate(-26 31 102)" fill="#186b51"/>
+    <ellipse cx="82" cy="52" rx="6.5" ry="2.5" transform="rotate(28 82 52)" fill="#229671"/>
+    <ellipse cx="78" cy="74" rx="5.5" ry="2.2" transform="rotate(-24 78 74)" fill="#1c7c5d"/>
+    <ellipse cx="144" cy="46" rx="6" ry="2.3" transform="rotate(-24 144 46)" fill="#1c7c5d"/>
+    <ellipse cx="220" cy="36" rx="5" ry="2" transform="rotate(24 220 36)" fill="#1f8464"/>
+    <!-- Hanging Silksong crimson blossom & glowing emerald buds -->
+    <path d="M 32 124 Q 36 135 40 124 Q 36 128 32 124 Z" fill="#f43f5e" filter="url(#softGlow)"/>
+    <circle cx="84" cy="98" r="2.7" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <circle cx="144" cy="84" r="2.3" fill="#a7f3d0" filter="url(#softGlow)"/>
+    <circle cx="222" cy="66" r="2.0" fill="#6ee7b7" filter="url(#softGlow)"/>
+  </g>
+  <g class="vine-sway-b" fill="none" stroke-linecap="round">
+    <path d="M 310 10 C 316 32, 306 50, 314 70" stroke="#145342" stroke-width="1.6"/>
+    <path d="M 435 10 C 429 26, 440 40, 434 56" stroke="#145342" stroke-width="1.4"/>
+    <path d="M 555 10 C 549 28, 561 42, 555 60" stroke="#145342" stroke-width="1.4"/>
+    <path d="M 702 10 C 708 36, 696 58, 706 88" stroke="#1b6b53" stroke-width="1.8"/>
+    <path d="M 832 10 C 824 44, 844 76, 834 124" stroke="#134e3e" stroke-width="2.5"/>
+    <path d="M 868 10 C 864 50, 878 86, 868 146" stroke="#17614c" stroke-width="2.3"/>
+    <ellipse cx="312" cy="42" rx="5.5" ry="2.2" transform="rotate(26 312 42)" fill="#1f8464"/>
+    <ellipse cx="436" cy="34" rx="5" ry="2" transform="rotate(-24 436 34)" fill="#1b7557"/>
+    <ellipse cx="702" cy="48" rx="6" ry="2.4" transform="rotate(-26 702 48)" fill="#1f8464"/>
+    <ellipse cx="836" cy="56" rx="7" ry="2.8" transform="rotate(28 836 56)" fill="#229671"/>
+    <ellipse cx="830" cy="92" rx="6.5" ry="2.5" transform="rotate(-24 830 92)" fill="#1a7457"/>
+    <ellipse cx="872" cy="76" rx="7" ry="2.8" transform="rotate(-28 872 76)" fill="#229671"/>
+    <ellipse cx="866" cy="112" rx="6.5" ry="2.5" transform="rotate(24 866 112)" fill="#1c7c5d"/>
+    <path d="M 864 144 Q 868 155 872 144 Q 868 148 864 144 Z" fill="#f43f5e" filter="url(#softGlow)"/>
+    <circle cx="706" cy="90" r="2.4" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <circle cx="314" cy="72" r="2.0" fill="#6ee7b7" filter="url(#softGlow)"/>
   </g>
 
-  <!-- Top HUD Header -->
-  <text x="34" y="33" class="hud-left">THE ABYSSAL LOG // CONTRIBUTION ARCHIVE</text>
-  <text x="866" y="33" text-anchor="end" class="hud-right">{commits_fmt} COMMITS · 53 WEEKS</text>
-
   <!-- Abyssal Rift Behind Shade Lord -->
-  <g transform="translate(572, 196)">
+  <g transform="translate(602, 198)">
     <ellipse cx="0" cy="0" rx="235" ry="155" fill="url(#abyssRift)" class="phase-rift"/>
   </g>
 
-  <!-- Writhing Void Tendrils Behind Shade Lord (appear once morphed) -->
+  <!-- Writhing Void Tendrils Behind Shade Lord -->
   <g class="phase-boss">
     <g class="tendril-l" fill="none" stroke-linecap="round">
-      <path d="M 465 268 C 415 246, 398 192, 365 162" stroke="#0c1222" stroke-width="11"/>
-      <path d="M 465 268 C 415 246, 398 192, 365 162" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.4"/>
-      <path d="M 480 296 C 425 292, 390 258, 344 252" stroke="#0c1222" stroke-width="9"/>
-      <path d="M 480 296 C 425 292, 390 258, 344 252" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
-      <path d="M 500 318 C 456 334, 412 318, 378 338" stroke="#0c1222" stroke-width="7"/>
+      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#0c1222" stroke-width="11"/>
+      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4"/>
+      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#0c1222" stroke-width="9"/>
+      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
     </g>
     <g class="tendril-r" fill="none" stroke-linecap="round">
-      <path d="M 678 268 C 728 244, 748 190, 782 158" stroke="#0c1222" stroke-width="11"/>
-      <path d="M 678 268 C 728 244, 748 190, 782 158" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.4"/>
-      <path d="M 664 298 C 720 292, 756 262, 804 250" stroke="#0c1222" stroke-width="9"/>
-      <path d="M 664 298 C 720 292, 756 262, 804 250" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
-      <path d="M 644 318 C 688 335, 732 318, 768 336" stroke="#0c1222" stroke-width="7"/>
+      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#0c1222" stroke-width="11"/>
+      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4"/>
+      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#0c1222" stroke-width="9"/>
+      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
     </g>
   </g>
 
-  <!-- Calendar Month Labels & Legend (visible in Act I & Act IV) -->
+  <!-- Minimal Calendar Month Labels (fade out when awakened) -->
   <g class="phase-cal">
     {all_months}
-    <text x="{grid_ox - 24:.1f}" y="{grid_oy + 23:.1f}" class="cal-label">Mon</text>
-    <text x="{grid_ox - 24:.1f}" y="{grid_oy + 52:.1f}" class="cal-label">Wed</text>
-    <text x="{grid_ox - 24:.1f}" y="{grid_oy + 81:.1f}" class="cal-label">Fri</text>
-
-    <!-- Bottom-right Legend -->
-    <g transform="translate(692, 286)">
-      <text x="0" y="9" class="cal-label">Less</text>
-      <rect x="32" y="0" width="10" height="10" rx="2" fill="#131926" stroke="#1e293b" stroke-width="0.6"/>
-      <rect x="46" y="0" width="10" height="10" rx="2" fill="#1b3b5a"/>
-      <rect x="60" y="0" width="10" height="10" rx="2" fill="#256d96"/>
-      <rect x="74" y="0" width="10" height="10" rx="2" fill="#52c4ff"/>
-      <rect x="88" y="0" width="10" height="10" rx="2" fill="#eef6ff"/>
-      <text x="106" y="9" class="cal-label">More</text>
-    </g>
-    <text x="450" y="314" text-anchor="middle" class="cal-label" opacity="0.72">real-time activity chart · watch the abyss awaken</text>
   </g>
 
-  <!-- THE 365 REAL CONTRIBUTION CELLS (morphing live into the Shade Lord!) -->
+  <!-- THE 365 REAL CONTRIBUTION CELLS -->
   <g id="contribution-cells">
     {all_rects}
   </g>
 
-  <!-- Blazing Shade Lord Vector Eyes Overlay (locks onto the eye clusters when awakened) -->
-  <g transform="translate(576, 196)">
+  <!-- Blazing Shade Lord Vector Eyes Overlay -->
+  <g transform="translate(602, 198)">
     <g class="phase-eyes" filter="url(#eyeGlow)" fill="#ffffff">
-      <!-- Upper fierce slanted Shade Lord eyes (rows 9-10) -->
       <path d="M -52 -24 Q -33 -30 -16 -12 Q -35 -6 -52 -24 Z"/>
       <path d="M 52 -24 Q 33 -30 16 -12 Q 35 -6 52 -24 Z"/>
-      <!-- Middle wide glaring Void eyes (row 12) -->
       <path d="M -46 5 Q -30 0 -16 13 Q -32 18 -46 5 Z"/>
       <path d="M 46 5 Q 30 0 16 13 Q 32 18 46 5 Z"/>
-      <!-- Lower narrow Abyssal eyes (row 14) -->
       <path d="M -36 27 Q -24 24 -13 33 Q -25 36 -36 27 Z"/>
       <path d="M 36 27 Q 24 24 13 33 Q 25 36 36 27 Z"/>
     </g>
   </g>
 
-  <!-- Hallownest Boss Title Card (left side, fades in when Shade Lord awakens) -->
-  <g transform="translate(186, 152)">
+  <!-- Minimal Boss Mark (only SHADE LORD + needle filigree) -->
+  <g transform="translate(262, 160)">
     <g class="phase-boss">
-      <rect x="-130" y="-34.6" width="260" height="1.2" fill="url(#bossLine)"/>
-      <text x="0" y="-14" text-anchor="middle" class="boss-eyebrow">ABYSSAL ENTITY</text>
-      <text x="2" y="18" text-anchor="middle" class="boss-title" filter="url(#softHalo)">SHADE LORD</text>
-      <text x="0" y="40" text-anchor="middle" class="boss-sub">OF {commits_fmt} COMMITS</text>
-      <rect x="-138" y="53.3" width="276" height="1.4" fill="url(#bossLine)"/>
-      <polygon points="0,49 5,54 0,59 -5,54" fill="#eef6ff" filter="url(#softHalo)"/>
+      <text x="3" y="8" text-anchor="middle" class="boss-title" filter="url(#softGlow)">SHADE LORD</text>
+      <rect x="-118" y="21" width="236" height="1.3" fill="url(#bossLine)"/>
+      <polygon points="0,16.5 4.8,21.5 0,26.5 -4.8,21.5" fill="#ecfdf5" filter="url(#softGlow)"/>
     </g>
   </g>
 
-  <!-- Hallownest Stone Floor Ledge & Glowing Bench Lantern -->
-  <path d="M 22 362 Q 150 348 295 358 Q 520 368 878 356 L 878 386 L 22 386 Z" fill="url(#groundGrad)" stroke="#1e293b" stroke-width="1"/>
-  <!-- Small Hallownest Soul Lantern on far left -->
-  <g transform="translate(64, 316)">
-    <path d="M 0 42 L 0 12 C 0 4, 14 4, 14 12" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="14" cy="19" rx="11" ry="11" fill="#5cc8ff" opacity="0.18" class="lantern-glow"/>
-    <path d="M 10 15 L 18 15 L 16.5 23 L 11.5 23 Z" fill="#e0f2fe" stroke="#64748b" stroke-width="0.9" class="lantern-glow"/>
+  <!-- Mossy Ruin Pillar on Left (for Batman!) -->
+  <g>
+    <path d="M 30 370 L 34 258 L 88 258 L 94 370 Z" fill="url(#pillarStone)" stroke="#24383b" stroke-width="1"/>
+    <rect x="26" y="250" width="68" height="11" rx="2" fill="#1b2c30" stroke="#2c4947" stroke-width="1"/>
+    <!-- Creeping moss & ivy over Batman's pillar -->
+    <path d="M 28 254 C 38 264, 52 256, 62 266 C 72 258, 82 266, 92 256 L 92 250 L 28 250 Z" fill="#186049"/>
+    <path d="M 42 260 C 46 286, 38 308, 46 336" fill="none" stroke="#1e7a5c" stroke-width="1.8"/>
+    <ellipse cx="44" cy="284" rx="5.5" ry="2.2" transform="rotate(-25 44 284)" fill="#2aa37c"/>
+    <ellipse cx="42" cy="312" rx="5" ry="2" transform="rotate(26 42 312)" fill="#229671"/>
+    <!-- Glowing greenpath mushrooms at base of pillar -->
+    <path d="M 88 356 Q 94 344 100 356 Z" fill="#34d399" opacity="0.75" filter="url(#softGlow)"/>
+    <line x1="94" y1="356" x2="94" y2="365" stroke="#a7f3d0" stroke-width="1.6"/>
   </g>
 
-  <!-- THE KNIGHT (stands at bottom-left, dashes & unleashes Pure Nail + Shade Soul!) -->
-  <g transform="translate(124, 304)">
-    <g class="knight-actor">
-      <!-- Pure Nail held ready -->
-      <g class="knight-nail">
-        <path d="M 16 28 L 54 14 L 58 15 L 18 33 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7" filter="url(#softHalo)"/>
-        <line x1="12" y1="26" x2="21" y2="35" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <!-- LUSH MOSSY GROTTO FLOOR & BACKGROUND FERNS -->
+  <path d="M 16 364 Q 140 348 290 360 Q 520 374 884 356 L 884 398 L 16 398 Z" fill="url(#mossGround)" stroke="#1d4d3e" stroke-width="1.2"/>
+  <path d="M 18 366 Q 140 350 290 362 Q 520 376 882 358" fill="none" stroke="#2aa37c" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Lush Overgrown Moss Bushes Along Floor -->
+  <g fill="#0e3428" stroke="#1e6b53" stroke-opacity="0.55" stroke-width="1">
+    <path d="M 248 364 C 254 342, 274 336, 286 346 C 296 334, 318 338, 326 364 Z"/>
+    <path d="M 520 370 C 528 352, 546 348, 558 356 C 568 346, 588 350, 594 370 Z"/>
+    <path d="M 730 364 C 738 338, 764 330, 782 342 C 796 326, 830 330, 846 350 C 858 340, 876 344, 882 362 L 730 364 Z"/>
+  </g>
+
+  <!-- Swaying Greenpath Ferns, Tall Grass & Scarlet Silksong Blossoms -->
+  <g class="fern-sway" stroke-linecap="round">
+    <!-- Left-mid fern cluster -->
+    <path d="M 110 366 C 102 342, 92 328, 80 322" fill="none" stroke="#1e7c5d" stroke-width="2"/>
+    <path d="M 114 366 C 118 340, 128 326, 138 322" fill="none" stroke="#229671" stroke-width="1.8"/>
+    <!-- Center-left lush fern & crimson Silksong flower -->
+    <path d="M 278 364 C 266 340, 256 326, 240 320" fill="none" stroke="#1b7557" stroke-width="2.2"/>
+    <path d="M 282 364 C 284 336, 294 322, 308 314" fill="none" stroke="#25a27a" stroke-width="2"/>
+    <path d="M 286 364 C 298 346, 312 338, 326 336" fill="none" stroke="#1a6b51" stroke-width="1.7"/>
+    <ellipse cx="262" cy="336" rx="6" ry="2.2" transform="rotate(-35 262 336)" fill="#2bb589"/>
+    <ellipse cx="292" cy="332" rx="6" ry="2.2" transform="rotate(32 292 332)" fill="#2bb589"/>
+    <path d="M 304 313 Q 310 304 316 313 Q 310 318 304 313 Z" fill="#f43f5e" filter="url(#softGlow)"/>
+    <!-- Mid-right moss tuft, fern & tall reeds -->
+    <path d="M 418 370 C 412 348, 404 338, 396 334" fill="none" stroke="#1b7054" stroke-width="1.7"/>
+    <path d="M 424 370 C 428 346, 436 334, 446 328" fill="none" stroke="#229671" stroke-width="1.8"/>
+    <circle cx="446" cy="327" r="2.2" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <path d="M 556 370 C 546 348, 536 338, 524 332" fill="none" stroke="#1b7054" stroke-width="1.8"/>
+    <path d="M 562 370 C 566 346, 578 334, 592 328" fill="none" stroke="#229671" stroke-width="1.8"/>
+    <circle cx="592" cy="328" r="2.2" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <path d="M 664 366 C 658 344, 648 334, 638 328" fill="none" stroke="#1b7054" stroke-width="1.7"/>
+    <path d="M 670 366 C 676 342, 688 332, 698 326" fill="none" stroke="#25a27a" stroke-width="1.8"/>
+    <path d="M 694 326 Q 699 318 704 326 Q 699 330 694 326 Z" fill="#fb7185" filter="url(#softGlow)"/>
+    <!-- Right lush fern thicket & crimson blooms -->
+    <path d="M 785 364 C 774 336, 760 320, 744 314" fill="none" stroke="#1b7557" stroke-width="2.3"/>
+    <path d="M 792 364 C 796 332, 810 314, 828 306" fill="none" stroke="#25a27a" stroke-width="2.2"/>
+    <path d="M 800 364 C 818 342, 836 332, 856 328" fill="none" stroke="#1a6b51" stroke-width="2"/>
+    <ellipse cx="766" cy="330" rx="7" ry="2.5" transform="rotate(-32 766 330)" fill="#2bb589"/>
+    <ellipse cx="808" cy="324" rx="7" ry="2.5" transform="rotate(30 808 324)" fill="#2bb589"/>
+    <ellipse cx="834" cy="340" rx="6" ry="2.3" transform="rotate(20 834 340)" fill="#229671"/>
+    <path d="M 824 305 Q 830 296 836 305 Q 830 310 824 305 Z" fill="#f43f5e" filter="url(#softGlow)"/>
+    <path d="M 740 314 Q 745 306 750 314 Q 745 318 740 314 Z" fill="#fb7185" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Drifting Luminous Moss Spores -->
+  <g filter="url(#softGlow)">
+    <circle cx="165" cy="336" r="1.8" fill="#6ee7b7" class="spore-a"/>
+    <circle cx="295" cy="328" r="1.6" fill="#fda4af" class="spore-b"/>
+    <circle cx="430" cy="340" r="1.7" fill="#6ee7b7" class="spore-c"/>
+    <circle cx="770" cy="324" r="1.9" fill="#6ee7b7" class="spore-a"/>
+    <circle cx="840" cy="316" r="1.5" fill="#fda4af" class="spore-b"/>
+  </g>
+
+  <!-- 1. BATMAN (perched on the mossy stone pillar on the left, billowing cape + throwing Batarang!) -->
+  <g transform="translate(60, 214)">
+    <!-- Scalloped billowing cape -->
+    <path class="bat-cape" d="
+      M -8 6
+      C -22 14, -30 30, -34 44
+      Q -22 36 -14 44
+      Q -4 37 4 44
+      Q 14 37 22 43
+      C 22 28, 16 14, 10 6 Z"
+      fill="url(#batCape)" stroke="#475569" stroke-opacity="0.55" stroke-width="0.9"/>
+    <!-- Armored torso & tiny chest bat-symbol -->
+    <path d="M -8 6 L 8 6 L 6 24 L -6 24 Z" fill="#1e293b" stroke="#334155" stroke-width="0.7"/>
+    <path d="M -4 12 L -2 13 L 0 11 L 2 13 L 4 12 L 2 15 L 0 14 L -2 15 Z" fill="#05070c"/>
+    <!-- Utility belt hint -->
+    <rect x="-6.5" y="21" width="13" height="2.4" rx="0.8" fill="#b45309"/>
+    <!-- Iconic Pointed Bat-Cowl -->
+    <path d="
+      M -6 5
+      L -7 -9
+      L -6 -20
+      L -2.5 -10
+      L 2.5 -10
+      L 6 -20
+      L 7 -9
+      L 6 5 Z"
+      fill="#0b0f19" stroke="#64748b" stroke-opacity="0.6" stroke-width="0.8"/>
+    <!-- Fierce glowing narrow white Batman eyes looking right -->
+    <path d="M -1 -4.5 L 3 -5.5 L 2.2 -3.4 Z" fill="#ffffff" filter="url(#softGlow)"/>
+    <path d="M 4.2 -5.5 L 6.6 -4.8 L 4.8 -3.4 Z" fill="#ffffff" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Spinning Batarang thrown by Batman (arcs across top into Shade Lord at 60%-70%) -->
+  <g transform="translate(76, 222)">
+    <g class="batarang-throw">
+      <g class="batarang-spin" filter="url(#softGlow)">
+        <path d="M -14 -4 Q -6 -8 0 -2 Q 6 -8 14 -4 Q 9 2 4 1 L 0 5 L -4 1 Q -9 2 -14 -4 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
       </g>
-      <!-- Tattered Slate Cloak -->
-      <path d="M -2 24 C -10 34, -14 45, -15 52 L -5 48 L 1 54 L 8 48 L 15 53 L 18 44 C 17 34, 14 27, 10 24 Z" fill="#2c3750" stroke="#475569" stroke-width="0.9"/>
-      <!-- Tiny Void legs -->
-      <path d="M 0 48 L -1 55 M 8 48 L 9 55" stroke="#090c14" stroke-width="2.6" stroke-linecap="round"/>
-      <!-- Iconic Pale Twin-Horned Mask facing slightly right -->
+    </g>
+  </g>
+
+  <!-- 2. ZOTE THE MIGHTY (scowling on a mossy rock with Life Ender, heroically tumbling!) -->
+  <g transform="translate(142, 314)">
+    <g class="zote-actor">
+      <!-- Life Ender (his stubby chipped wooden nail raised high!) -->
+      <path d="M 11 18 L 32 2 L 35 4 L 30 9 L 27 8 L 14 22 Z" fill="#a8a29e" stroke="#57534e" stroke-width="0.8"/>
+      <line x1="8" y1="16" x2="15" y2="23" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>
+      <!-- Zote's tattered dark grey cloak -->
+      <path d="M -4 20 C -11 29, -13 38, -13 44 L -5 41 L 1 46 L 7 41 L 13 44 L 14 36 C 14 28, 11 22, 8 20 Z" fill="#1e2636" stroke="#475569" stroke-width="0.9"/>
+      <!-- Zote's iconic wide-horned grumpy mask -->
+      <path d="
+        M 2 2
+        C -3 2, -7 -1, -11 -7
+        C -14 -12, -14 -17, -10 -19
+        C -11 -14, -9 -10, -5 -8
+        C -10 -10, -16 -6, -15 4
+        C -14 14, -10 21, -3 23
+        C 2 25, 9 24, 13 20
+        C 18 14, 19 3, 16 -5
+        C 14 -11, 8 -10, 7 -7
+        C 11 -10, 13 -14, 12 -19
+        C 16 -17, 16 -11, 13 -6
+        C 10 -1, 6 2, 2 2 Z"
+        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1"/>
+      <!-- Zote's signature scowling narrowed eyes & grumpy vertical frown -->
+      <path d="M -6 8 L 1 10.5 Q -2 14 -6 12 Z" fill="#05070c"/>
+      <path d="M 12 8 L 5 10.5 Q 8 14 12 12 Z" fill="#05070c"/>
+      <path d="M 1 17 Q 3 15.5 5 17" fill="none" stroke="#05070c" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 3. HORNET — SILKSONG (crimson cloak, sleek crescent horns, Needle & blazing Silk Strike!) -->
+  <g transform="translate(216, 292)">
+    <g class="hornet-actor">
+      <!-- Hornet's long gleaming Needle & trailing silk thread -->
+      <g class="hornet-needle">
+        <path d="M 12 34 L 74 10 L 80 10 L 76 14 L 15 39 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.7" filter="url(#softGlow)"/>
+        <circle cx="11" cy="37" r="3.2" fill="none" stroke="#f1f5f9" stroke-width="1.4"/>
+        <path d="M 8 39 C -8 46, -12 24, -26 28" fill="none" stroke="#fda4af" stroke-width="1.2" stroke-opacity="0.8"/>
+      </g>
+      <!-- Sweeping Crimson Silksong Cloak -->
+      <path d="M -2 24 C -16 36, -24 52, -26 64 L -12 58 L -3 66 L 6 58 L 16 64 L 22 52 C 19 38, 14 28, 9 24 Z" fill="url(#hornetRed)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="0.9"/>
+      <!-- Slender Void legs -->
+      <path d="M -2 58 L -3 68 M 6 58 L 7 68" stroke="#070a10" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Hornet's unmistakable tall curved crescent-horn Pale Mask -->
       <path d="
         M 4 2
-        C -1 2, -5 -3, -7 -10
-        C -8 -15, -6 -20, -2 -22
-        C -4 -17, -2 -12, 1 -10
-        C -1 -14, -10 -15, -12 -6
-        C -14 4, -12 16, -5 22
-        C 1 27, 13 26, 17 20
-        C 21 13, 21 0, 17 -8
-        C 14 -15, 7 -14, 7 -9
-        C 10 -12, 12 -17, 10 -22
-        C 14 -20, 15 -14, 13 -8
-        C 11 -2, 8 2, 4 2 Z"
-        fill="url(#knightShell)" stroke="#0f172a" stroke-width="1"/>
-      <!-- Dark Hollow Eyes looking right toward the Shade Lord -->
-      <ellipse cx="4.5" cy="11.5" rx="2.7" ry="4.1" fill="#05070d"/>
-      <ellipse cx="13.2" cy="11.5" rx="2.3" ry="3.8" fill="#05070d"/>
+        C -1 0, -5 -8, -8 -24
+        C -12 -11, -14 2, -10 14
+        C -7 23, 0 26, 4 26
+        C 8 26, 15 23, 18 14
+        C 22 2, 20 -11, 16 -24
+        C 13 -8, 9 0, 4 2 Z"
+        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1"/>
+      <!-- Hornet's sharp slanted dark eyes facing right -->
+      <path d="M -1 12 Q 3 10 6 16 Q 1 18 -1 12 Z" fill="#05070c"/>
+      <path d="M 10 12 Q 13 10 15 16 Q 11 18 10 12 Z" fill="#05070c"/>
     </g>
   </g>
 
-  <!-- Shade Soul / Pure Nail Slash Wave (flies from Knight into the Shade Lord at 60%-70%) -->
-  <g transform="translate(185, 300)">
-    <g class="soul-wave" filter="url(#slashGlow)">
-      <path d="M -38 0 C -12 -22, 20 -24, 46 0 C 20 24, -12 22, -38 0 Z" fill="url(#slashGrad)"/>
-      <path d="M 8 -14 C 24 -12, 36 -5, 48 0 C 36 5, 24 12, 8 14 C 20 5, 20 -5, 8 -14 Z" fill="#ffffff"/>
-      <circle cx="24" cy="-3" r="2.2" fill="#0b1120"/>
-      <circle cx="24" cy="3" r="2.2" fill="#0b1120"/>
+  <!-- Hornet's Silksong Crimson-White Gossamer Needle Slash Wave (flies into Shade Lord at 60%-70%) -->
+  <g transform="translate(278, 294)">
+    <g class="silk-wave" filter="url(#slashGlow)">
+      <path d="M -44 0 C -14 -24, 24 -26, 54 0 C 24 26, -14 24, -44 0 Z" fill="url(#silkSlashGrad)"/>
+      <path d="M 6 -15 C 24 -12, 38 -5, 56 0 C 38 5, 24 12, 6 15 C 22 5, 22 -5, 6 -15 Z" fill="#ffffff"/>
+      <path d="M -52 -6 C -26 -16, 4 -12, 32 -4" fill="none" stroke="#fda4af" stroke-width="1.4"/>
+      <path d="M -52 6 C -26 16, 4 12, 32 4" fill="none" stroke="#fda4af" stroke-width="1.4"/>
     </g>
   </g>
 
-  <!-- Soul Shatter Shockwave (triggers when Nail Wave hits Shade Lord -> scatters cells back to chart!) -->
-  <g transform="translate(572, 196)">
+  <!-- Silk & Soul Shatter Shockwave -->
+  <g transform="translate(602, 198)">
     <g class="impact-flash">
-      <circle cx="0" cy="0" r="95" fill="url(#soulBurstGrad)"/>
-      <circle cx="0" cy="0" r="115" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-opacity="0.75"/>
-      <circle cx="0" cy="0" r="72" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="6 8"/>
+      <circle cx="0" cy="0" r="95" fill="url(#silkBurstGrad)"/>
+      <circle cx="0" cy="0" r="116" fill="none" stroke="#ffe4e6" stroke-width="2.2" stroke-opacity="0.8"/>
+      <circle cx="0" cy="0" r="74" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6 8"/>
     </g>
-  </g>
-
-  <!-- Subtle Corner Filigree -->
-  <g stroke="#64748b" stroke-opacity="0.5" fill="none" stroke-width="1.1">
-    <path d="M 20 38 L 20 20 L 38 20"/>
-    <path d="M 880 38 L 880 20 L 862 20"/>
-    <path d="M 20 362 L 20 380 L 38 380"/>
-    <path d="M 880 362 L 880 380 L 862 380"/>
   </g>
 </svg>
 """
@@ -759,7 +921,7 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate Hollow Knight animated contribution SVG.")
+    parser = argparse.ArgumentParser(description="Generate Hollow Knight / Silksong / Zote / Batman contribution SVG.")
     parser.add_argument("--login", default="Cyberistic", help="GitHub username")
     parser.add_argument("--input-json", type=Path, default=None, help="Optional cached GraphQL JSON file")
     parser.add_argument(
