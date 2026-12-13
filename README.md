@@ -2,6 +2,7 @@
   <img src="./assets/hero-banner.svg" alt="Cyberistic" width="100%" />
 </div>
 
+### you're probably here for..
 - [**GPUIXUI**](https://github.com/sudo-kw/GPUIXUI) — GPU-native apps for desktop & terminal (GPUI + React + shadcn)
 - [**leadin**](https://github.com/Cyberistic/leadin) — Lean 4 formal verifier for Odin
 - [**tinybendygrad**](https://github.com/Cyberistic/tinybendygrad) — tinygrad ported to Bend with verifiable specs
