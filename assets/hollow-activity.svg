@@ -1104,14 +1104,7 @@
     </g>
   </g>
 
-  <!-- Minimal Boss Mark (only SHADE LORD + needle filigree) -->
-  <g transform="translate(262, 160)">
-    <g class="phase-boss">
-      <text x="3" y="8" text-anchor="middle" class="boss-title" filter="url(#softGlow)">SHADE LORD</text>
-      <rect x="-118" y="21" width="236" height="1.3" fill="url(#bossLine)"/>
-      <polygon points="0,16.5 4.8,21.5 0,26.5 -4.8,21.5" fill="#ecfdf5" filter="url(#softGlow)"/>
-    </g>
-  </g>
+  <!-- Minimal Boss Mark removed — pure visual storytelling -->
 
   <!-- Mossy Ruin Pillar on Left (for Batman!) -->
   <g>
@@ -1180,78 +1173,92 @@
     <circle cx="840" cy="316" r="1.5" fill="#fda4af" class="spore-b"/>
   </g>
 
-  <!-- 1. BATMAN (perched on the mossy stone pillar on the left, billowing cape + throwing Batarang!) -->
-  <g transform="translate(60, 214)">
-    <!-- Scalloped billowing cape -->
+  <!-- 1. BATMAN (Arkham / Animated Series silhouette perched on mossy pillar, billowing scalloped cape + throwing Batarang!) -->
+  <g transform="translate(60, 206)">
+    <!-- Wide dramatic billowing scalloped Bat-cape behind him -->
     <path class="bat-cape" d="
-      M -8 6
-      C -22 14, -30 30, -34 44
-      Q -22 36 -14 44
-      Q -4 37 4 44
-      Q 14 37 22 43
-      C 22 28, 16 14, 10 6 Z"
-      fill="url(#batCape)" stroke="#475569" stroke-opacity="0.55" stroke-width="0.9"/>
-    <!-- Armored torso & tiny chest bat-symbol -->
-    <path d="M -8 6 L 8 6 L 6 24 L -6 24 Z" fill="#1e293b" stroke="#334155" stroke-width="0.7"/>
-    <path d="M -4 12 L -2 13 L 0 11 L 2 13 L 4 12 L 2 15 L 0 14 L -2 15 Z" fill="#05070c"/>
-    <!-- Utility belt hint -->
-    <rect x="-6.5" y="21" width="13" height="2.4" rx="0.8" fill="#b45309"/>
-    <!-- Iconic Pointed Bat-Cowl -->
+      M -10 10
+      C -28 14, -44 28, -50 48
+      Q -36 39 -26 49
+      Q -16 40 -4 50
+      Q 6 41 16 49
+      Q 24 41 32 47
+      C 30 30, 22 16, 12 10 Z"
+      fill="url(#batCape)" stroke="#64748b" stroke-opacity="0.55" stroke-width="0.9"/>
+    <!-- Moonlight rim highlight along cape crest -->
+    <path class="bat-cape" d="M -10 10 C -26 14, -41 26, -48 44" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1"/>
+    <!-- Broad armored torso & dark chest bat-symbol -->
+    <path d="M -12 10 L 12 10 L 9 32 L -9 32 Z" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+    <!-- Draped front cape fold across left shoulder -->
+    <path d="M -12 10 C -18 22, -19 36, -15 47 L -6 42 L -6 14 Z" fill="#090d16" stroke="#334155" stroke-opacity="0.6" stroke-width="0.7"/>
+    <!-- Crisp Bat emblem on chest -->
+    <path d="M -5.5 16.5 L -2.5 17.5 L 0 15.2 L 2.5 17.5 L 5.5 16.5 L 3.2 20 L 0 18.8 L -3.2 20 Z" fill="#05070c"/>
+    <!-- Gold tactical utility belt with pouches -->
+    <rect x="-9" y="29" width="18" height="3.2" rx="1" fill="#ca8a04" stroke="#713f12" stroke-width="0.5"/>
+    <rect x="-2" y="28.6" width="4" height="4" rx="0.6" fill="#eab308"/>
+    <!-- Right gauntlet raised slightly with triple bat-fins -->
+    <path d="M 10 14 L 18 22 L 15 26 L 8 20 Z" fill="#0b0f19" stroke="#475569" stroke-width="0.7"/>
+    <path d="M 15 18 L 19 17 M 16.5 20.5 L 20.5 19.5" stroke="#94a3b8" stroke-width="0.9" stroke-linecap="round"/>
+    <!-- Crouched dark boots anchored to mossy stone ledge -->
+    <path d="M -8 32 L -11 45 L -3 45 L -2 34 Z M 2 34 L 4 45 L 12 45 L 9 32 Z" fill="#090d16" stroke="#334155" stroke-opacity="0.5" stroke-width="0.7"/>
+    <!-- Sculpted Batman Cowl with tall sharp swept ears -->
     <path d="
-      M -6 5
-      L -7 -9
-      L -6 -20
-      L -2.5 -10
-      L 2.5 -10
-      L 6 -20
-      L 7 -9
-      L 6 5 Z"
-      fill="#0b0f19" stroke="#64748b" stroke-opacity="0.6" stroke-width="0.8"/>
-    <!-- Fierce glowing narrow white Batman eyes looking right -->
-    <path d="M -1 -4.5 L 3 -5.5 L 2.2 -3.4 Z" fill="#ffffff" filter="url(#softGlow)"/>
-    <path d="M 4.2 -5.5 L 6.6 -4.8 L 4.8 -3.4 Z" fill="#ffffff" filter="url(#softGlow)"/>
+      M -7.5 10
+      L -8 -6
+      L -7.5 -22
+      L -3 -11
+      L 3 -11
+      L 7.5 -22
+      L 8 -6
+      L 7.5 10
+      C 4 12, -4 12, -7.5 10 Z"
+      fill="#070a12" stroke="#64748b" stroke-opacity="0.65" stroke-width="0.85"/>
+    <!-- Sculpted chin/jaw opening beneath cowl -->
+    <path d="M -3.5 3.5 L 4.5 3.5 L 3.2 9.5 Q 0.5 11 -2.5 9.5 Z" fill="#cbd5e1" opacity="0.82"/>
+    <line x1="-1.2" y1="7.2" x2="2.6" y2="7.2" stroke="#334155" stroke-width="0.9" stroke-linecap="round"/>
+    <!-- Fierce angled glowing white Batman eyes -->
+    <path d="M -3.8 -3.5 L 0.5 -2.0 L -3.2 -1.2 Z" fill="#ffffff" filter="url(#softGlow)"/>
+    <path d="M 5.8 -3.5 L 1.8 -2.0 L 5.2 -1.2 Z" fill="#ffffff" filter="url(#softGlow)"/>
   </g>
 
-  <!-- Spinning Batarang thrown by Batman (arcs across top into Shade Lord at 60%-70%) -->
-  <g transform="translate(76, 222)">
+  <!-- Spinning Batarang thrown by Batman (arcs high across sky into monster at 60%-70%) -->
+  <g transform="translate(80, 218)">
     <g class="batarang-throw">
       <g class="batarang-spin" filter="url(#softGlow)">
-        <path d="M -14 -4 Q -6 -8 0 -2 Q 6 -8 14 -4 Q 9 2 4 1 L 0 5 L -4 1 Q -9 2 -14 -4 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+        <path d="M -15 -4 Q -6 -8.5 0 -2 Q 6 -8.5 15 -4 Q 9.5 2.5 4 1.2 L 0 5.5 L -4 1.2 Q -9.5 2.5 -15 -4 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
       </g>
     </g>
   </g>
 
-  <!-- 2. ZOTE THE MIGHTY (scowling on a mossy rock with Life Ender, heroically tumbling!) -->
+  <!-- 2. ZOTE THE MIGHTY (clean unbroken twin curved horns, scowl & Life Ender!) -->
   <g transform="translate(142, 314)">
     <g class="zote-actor">
       <!-- Life Ender (his stubby chipped wooden nail raised high!) -->
-      <path d="M 11 18 L 32 2 L 35 4 L 30 9 L 27 8 L 14 22 Z" fill="#a8a29e" stroke="#57534e" stroke-width="0.8"/>
-      <line x1="8" y1="16" x2="15" y2="23" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 12 18 L 33 2 L 36 4 L 31 9 L 28 8 L 15 22 Z" fill="#a8a29e" stroke="#57534e" stroke-width="0.8"/>
+      <line x1="9" y1="16" x2="16" y2="23" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>
       <!-- Zote's tattered dark grey cloak -->
-      <path d="M -4 20 C -11 29, -13 38, -13 44 L -5 41 L 1 46 L 7 41 L 13 44 L 14 36 C 14 28, 11 22, 8 20 Z" fill="#1e2636" stroke="#475569" stroke-width="0.9"/>
-      <!-- Zote's iconic wide-horned grumpy mask -->
+      <path d="M -5 20 C -11 29, -13 38, -13 44 L -5 41 L 1 46 L 7 41 L 13 44 L 14 36 C 14 28, 11 22, 8 20 Z" fill="#1e2636" stroke="#475569" stroke-width="0.9"/>
+      <!-- Zote's clean unbroken Hollow Knight vessel mask with smooth curved forked horns -->
       <path d="
-        M 2 2
-        C -3 2, -7 -1, -11 -7
-        C -14 -12, -14 -17, -10 -19
-        C -11 -14, -9 -10, -5 -8
-        C -10 -10, -16 -6, -15 4
-        C -14 14, -10 21, -3 23
-        C 2 25, 9 24, 13 20
-        C 18 14, 19 3, 16 -5
-        C 14 -11, 8 -10, 7 -7
-        C 11 -10, 13 -14, 12 -19
-        C 16 -17, 16 -11, 13 -6
-        C 10 -1, 6 2, 2 2 Z"
-        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1"/>
-      <!-- Zote's signature scowling narrowed eyes & grumpy vertical frown -->
-      <path d="M -6 8 L 1 10.5 Q -2 14 -6 12 Z" fill="#05070c"/>
-      <path d="M 12 8 L 5 10.5 Q 8 14 12 12 Z" fill="#05070c"/>
-      <path d="M 1 17 Q 3 15.5 5 17" fill="none" stroke="#05070c" stroke-width="1.3" stroke-linecap="round"/>
+        M -12 3
+        C -14 -4, -14 -13, -9 -18
+        L -6 -16
+        C -8 -12, -8 -6, -4 -3
+        C -1 -2, 4 -2, 7 -3
+        C 11 -6, 11 -12, 9 -16
+        L 12 -18
+        C 17 -13, 17 -4, 15 3
+        C 16 14, 12 22, 2 23
+        C -9 22, -13 14, -12 3 Z"
+        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1.05"/>
+      <!-- Zote's signature scowling narrowed eyes & grumpy frown -->
+      <path d="M -6.5 8 L 0.5 10.5 Q -2.5 14 -6.5 12 Z" fill="#05070c"/>
+      <path d="M 10.5 8 L 3.5 10.5 Q 6.5 14 10.5 12 Z" fill="#05070c"/>
+      <path d="M -0.2 17 Q 2 15.2 4.2 17" fill="none" stroke="#05070c" stroke-width="1.3" stroke-linecap="round"/>
     </g>
   </g>
 
-  <!-- 3. HORNET — SILKSONG (crimson cloak, sleek crescent horns, Needle & blazing Silk Strike!) -->
+  <!-- 3. HORNET — SILKSONG (clean graceful twin crescent horns, crimson cloak, Needle & Silk Strike!) -->
   <g transform="translate(216, 292)">
     <g class="hornet-actor">
       <!-- Hornet's long gleaming Needle & trailing silk thread -->
@@ -1264,16 +1271,16 @@
       <path d="M -2 24 C -16 36, -24 52, -26 64 L -12 58 L -3 66 L 6 58 L 16 64 L 22 52 C 19 38, 14 28, 9 24 Z" fill="url(#hornetRed)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="0.9"/>
       <!-- Slender Void legs -->
       <path d="M -2 58 L -3 68 M 6 58 L 7 68" stroke="#070a10" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Hornet's unmistakable tall curved crescent-horn Pale Mask -->
+      <!-- Hornet's clean, unbroken graceful twin crescent horns -->
       <path d="
-        M 4 2
-        C -1 0, -5 -8, -8 -24
-        C -12 -11, -14 2, -10 14
-        C -7 23, 0 26, 4 26
-        C 8 26, 15 23, 18 14
-        C 22 2, 20 -11, 16 -24
-        C 13 -8, 9 0, 4 2 Z"
-        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1"/>
+        M 4 4
+        C 0 2, -4 -7, -6 -24
+        C -12 -14, -14 0, -10 13
+        C -7 22, -1 26, 4 26
+        C 9 26, 15 22, 18 13
+        C 22 0, 20 -14, 14 -24
+        C 12 -7, 8 2, 4 4 Z"
+        fill="url(#shellPale)" stroke="#0f172a" stroke-width="1.05"/>
       <!-- Hornet's sharp slanted dark eyes facing right -->
       <path d="M -1 12 Q 3 10 6 16 Q 1 18 -1 12 Z" fill="#05070c"/>
       <path d="M 10 12 Q 13 10 15 16 Q 11 18 10 12 Z" fill="#05070c"/>
