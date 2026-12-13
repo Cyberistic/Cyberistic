@@ -404,19 +404,19 @@ def generate_banner_svg(output_path: Path) -> None:
       <stop offset="100%" stop-color="#060a10"/>
     </linearGradient>
     <radialGradient id="aura" cx="50%" cy="44%" r="44%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
-      <stop offset="45%" stop-color="#34d399" stop-opacity="0.07"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.17"/>
+      <stop offset="45%" stop-color="#2563eb" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#06090f" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="bladeL" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95"/>
     </linearGradient>
     <linearGradient id="bladeR" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95"/>
     </linearGradient>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="2.6" result="blur"/>
@@ -437,8 +437,8 @@ def generate_banner_svg(output_path: Path) -> None:
     .rune {{
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 12px;
-      fill: #6ee7b7;
-      opacity: 0.28;
+      fill: #93c5fd;
+      opacity: 0.30;
     }}
     .rune-crypto {{
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -493,22 +493,22 @@ def generate_banner_svg(output_path: Path) -> None:
     <path d="M 215 293 C 215 128, 310 38, 450 38 C 590 38, 685 128, 685 293" stroke-dasharray="3 5"/>
   </g>
 
-  <!-- Hanging Greenpath Vines framing corners -->
+  <!-- Hanging Lifeblood-Blue Vines framing corners -->
   <g class="vine-l" fill="none" stroke-linecap="round">
-    <path d="M 24 10 C 30 50, 42 74, 36 126" stroke="#164e3f" stroke-width="2.1"/>
-    <path d="M 50 10 C 58 44, 52 64, 64 98" stroke="#1e6b54" stroke-width="1.5"/>
-    <ellipse cx="32" cy="58" rx="6" ry="2.5" transform="rotate(-28 32 58)" fill="#1f7a5c"/>
-    <ellipse cx="41" cy="90" rx="5.5" ry="2.3" transform="rotate(24 41 90)" fill="#2a9d76"/>
-    <ellipse cx="57" cy="60" rx="5" ry="2.1" transform="rotate(32 57 60)" fill="#1f7a5c"/>
-    <circle cx="36" cy="128" r="2.2" fill="#6ee7b7" opacity="0.75" filter="url(#glow)"/>
+    <path d="M 24 10 C 30 50, 42 74, 36 126" stroke="#113c63" stroke-width="2.1"/>
+    <path d="M 50 10 C 58 44, 52 64, 64 98" stroke="#185485" stroke-width="1.5"/>
+    <ellipse cx="32" cy="58" rx="6" ry="2.5" transform="rotate(-28 32 58)" fill="#1b679e"/>
+    <ellipse cx="41" cy="90" rx="5.5" ry="2.3" transform="rotate(24 41 90)" fill="#2480bd"/>
+    <ellipse cx="57" cy="60" rx="5" ry="2.1" transform="rotate(32 57 60)" fill="#1b679e"/>
+    <circle cx="36" cy="128" r="2.2" fill="#7dd3fc" opacity="0.8" filter="url(#glow)"/>
   </g>
   <g class="vine-r" fill="none" stroke-linecap="round">
-    <path d="M 876 10 C 870 50, 858 74, 864 126" stroke="#164e3f" stroke-width="2.1"/>
-    <path d="M 850 10 C 842 44, 848 64, 836 98" stroke="#1e6b54" stroke-width="1.5"/>
-    <ellipse cx="868" cy="58" rx="6" ry="2.5" transform="rotate(28 868 58)" fill="#1f7a5c"/>
-    <ellipse cx="859" cy="90" rx="5.5" ry="2.3" transform="rotate(-24 859 90)" fill="#2a9d76"/>
-    <ellipse cx="843" cy="60" rx="5" ry="2.1" transform="rotate(-32 843 60)" fill="#1f7a5c"/>
-    <circle cx="864" cy="128" r="2.2" fill="#6ee7b7" opacity="0.75" filter="url(#glow)"/>
+    <path d="M 876 10 C 870 50, 858 74, 864 126" stroke="#113c63" stroke-width="2.1"/>
+    <path d="M 850 10 C 842 44, 848 64, 836 98" stroke="#185485" stroke-width="1.5"/>
+    <ellipse cx="868" cy="58" rx="6" ry="2.5" transform="rotate(28 868 58)" fill="#1b679e"/>
+    <ellipse cx="859" cy="90" rx="5.5" ry="2.3" transform="rotate(-24 859 90)" fill="#2480bd"/>
+    <ellipse cx="843" cy="60" rx="5" ry="2.1" transform="rotate(-32 843 60)" fill="#1b679e"/>
+    <circle cx="864" cy="128" r="2.2" fill="#7dd3fc" opacity="0.8" filter="url(#glow)"/>
   </g>
 
   <!-- Runes: Crypto focus + Odin + Fork Bomb -->
@@ -535,8 +535,8 @@ def generate_banner_svg(output_path: Path) -> None:
     <rect x="-230" y="-0.7" width="216" height="1.4" fill="url(#bladeL)"/>
     <rect x="14" y="-0.7" width="216" height="1.4" fill="url(#bladeR)"/>
     <polygon points="0,-4.6 5.4,0 0,4.6 -5.4,0" fill="#e0f2fe" filter="url(#glow)"/>
-    <circle cx="-230" cy="0" r="1.7" fill="#6ee7b7" opacity="0.7"/>
-    <circle cx="230" cy="0" r="1.7" fill="#6ee7b7" opacity="0.7"/>
+    <circle cx="-230" cy="0" r="1.7" fill="#38bdf8" opacity="0.75"/>
+    <circle cx="230" cy="0" r="1.7" fill="#38bdf8" opacity="0.75"/>
   </g>
 </svg>
 """

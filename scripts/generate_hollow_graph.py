@@ -59,13 +59,13 @@ AURA_RING_OFFSETS = [
     (-8, 11), (35, 11), (-3, 23), (30, 23), (12, 26), (15, 26),
 ]
 
-# Lush Greenpath / Moss Grotto contribution palette (classic GitHub green reimagined!)
+# Lush Lifeblood / City of Tears blue contribution palette
 LEVEL_TO_COLOR = {
-    "NONE": "#101b1a",
-    "FIRST_QUARTILE": "#134235",
-    "SECOND_QUARTILE": "#197558",
-    "THIRD_QUARTILE": "#34d399",
-    "FOURTH_QUARTILE": "#ecfdf5",
+    "NONE": "#0e1624",
+    "FIRST_QUARTILE": "#133559",
+    "SECOND_QUARTILE": "#1d6396",
+    "THIRD_QUARTILE": "#38bdf8",
+    "FOURTH_QUARTILE": "#eef8ff",
 }
 
 LEVEL_RANK = {
@@ -76,21 +76,21 @@ LEVEL_RANK = {
     "FOURTH_QUARTILE": 4,
 }
 
-# Target fill color once morphed into the Shade Lord
+# Target fill color once morphed into the Void Beast
 TARGET_COLOR = {
-    "E": "#6ee7b7",      # Luminous backlight behind razor-sharp white Shade Lord eyes
-    "H": "#162136",      # Deep Abyssal obsidian horns
-    "C": "#121c30",      # Outstretched shadow claws
-    "B": "#0e1626",      # Void carapace
-    "S": "#6ee7b7",      # Orbiting moss/soul spores
+    "E": "#7dd3fc",      # Luminous Lifeblood backlight behind razor-sharp white eyes
+    "H": "#14203b",      # Deep Abyssal sapphire-obsidian horns
+    "C": "#101b33",      # Outstretched shadow claws
+    "B": "#0c1428",      # Void carapace
+    "S": "#5cc8ff",      # Orbiting Lifeblood spores
 }
 
 TARGET_STROKE = {
-    "E": "#ecfdf5",
-    "H": "#4f6df5",
-    "C": "#34d399",
-    "B": "#263854",
-    "S": "#a7f3d0",
+    "E": "#f0f9ff",
+    "H": "#4f7cff",
+    "C": "#38bdf8",
+    "B": "#243b63",
+    "S": "#bae6fd",
 }
 
 GRAPHQL_QUERY = """
@@ -331,11 +331,11 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
             f"@keyframes m{idx}{{"
             f"0%,{t_start - 1.5:.1f}%{{transform:translate(0,0) scale(1);fill:{start_fill};opacity:1}}"
             f"{t_start:.1f}%{{transform:translate({trem_x:.1f}px,{trem_y:.1f}px) scale(1.06);fill:{start_fill};opacity:1}}"
-            f"{t_mid:.1f}%{{transform:translate({mx:.1f}px,{my:.1f}px) scale(0.76);fill:#34d399;opacity:0.92}}"
+            f"{t_mid:.1f}%{{transform:translate({mx:.1f}px,{my:.1f}px) scale(0.76);fill:#38bdf8;opacity:0.92}}"
             f"{t_arrive:.1f}%{{transform:translate({dx:.1f}px,{dy:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
             f"54%{{transform:translate({dx + bob_x:.1f}px,{dy + bob_y:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
             f"{t_hold_end:.1f}%{{transform:translate({dx:.1f}px,{dy:.1f}px) scale({s_end:.2f});fill:{end_fill};opacity:{op_end:.2f}}}"
-            f"{t_scatter:.1f}%{{transform:translate({bx:.1f}px,{by:.1f}px) scale(0.68);fill:#ffe4e6;opacity:0.95}}"
+            f"{t_scatter:.1f}%{{transform:translate({bx:.1f}px,{by:.1f}px) scale(0.68);fill:#e0f2fe;opacity:0.95}}"
             f"{t_return:.1f}%,100%{{transform:translate(0,0) scale(1);fill:{start_fill};opacity:1}}"
             f"}}"
         )
@@ -358,48 +358,58 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Hollow Knight Silksong, Zote, and Batman vs Shade Lord contribution graph ({commits_fmt})">
   <defs>
     <linearGradient id="grottoBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#060c0e"/>
-      <stop offset="52%" stop-color="#0a1417"/>
-      <stop offset="100%" stop-color="#060d0e"/>
+      <stop offset="0%" stop-color="#050912"/>
+      <stop offset="52%" stop-color="#091224"/>
+      <stop offset="100%" stop-color="#050a16"/>
     </linearGradient>
     <radialGradient id="canopyMist" cx="35%" cy="18%" r="60%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#064e3b" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#060c0e" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="abyssRift" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
-      <stop offset="42%" stop-color="#4f46e5" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="42%" stop-color="#4f46e5" stop-opacity="0.18"/>
       <stop offset="78%" stop-color="#0b1120" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#060c0e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="silkBurstGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="38%" stop-color="#fda4af" stop-opacity="0.6"/>
-      <stop offset="72%" stop-color="#6ee7b7" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="38%" stop-color="#7dd3fc" stop-opacity="0.62"/>
+      <stop offset="72%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="silkSlashGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e11d48" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#fda4af" stop-opacity="0.88"/>
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#7dd3fc" stop-opacity="0.88"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
     </linearGradient>
+    <linearGradient id="needleUpper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="needleLower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="55%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
     <linearGradient id="bossLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
       <stop offset="25%" stop-color="#94a3b8" stop-opacity="0.6"/>
       <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.95"/>
       <stop offset="75%" stop-color="#94a3b8" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="mossGround" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#11382c"/>
-      <stop offset="45%" stop-color="#0b231d"/>
-      <stop offset="100%" stop-color="#061210"/>
+      <stop offset="0%" stop-color="#0f2947"/>
+      <stop offset="45%" stop-color="#0a1b33"/>
+      <stop offset="100%" stop-color="#050d1c"/>
     </linearGradient>
     <linearGradient id="pillarStone" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#121e24"/>
-      <stop offset="60%" stop-color="#1c2b33"/>
-      <stop offset="100%" stop-color="#0e171c"/>
+      <stop offset="0%" stop-color="#0f1b2e"/>
+      <stop offset="60%" stop-color="#182a45"/>
+      <stop offset="100%" stop-color="#0b1424"/>
     </linearGradient>
     <linearGradient id="shellPale" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
@@ -441,13 +451,13 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 10.5px;
       letter-spacing: 1.8px;
-      fill: #6ee7b7;
-      opacity: 0.55;
+      fill: #7dd3fc;
+      opacity: 0.58;
     }}
     .cal-label {{
       font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       font-size: 9.5px;
-      fill: #52796f;
+      fill: #54749c;
     }}
     .boss-title {{
       font-family: 'Cinzel', 'Didot', 'Palatino Linotype', Georgia, serif;
@@ -630,72 +640,72 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     {all_css}
   </style>
 
-  <!-- Outer Greenpath / Moss Grotto Frame -->
-  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="14" fill="url(#grottoBg)" stroke="#1b3430" stroke-width="1.5"/>
-  <rect x="9" y="9" width="{width - 18}" height="{height - 18}" rx="10" fill="none" stroke="#22453d" stroke-width="0.75" stroke-opacity="0.65"/>
+  <!-- Outer Lifeblood / City of Tears Blue Frame -->
+  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="14" fill="url(#grottoBg)" stroke="#1b3252" stroke-width="1.5"/>
+  <rect x="9" y="9" width="{width - 18}" height="{height - 18}" rx="10" fill="none" stroke="#22426b" stroke-width="0.75" stroke-opacity="0.65"/>
 
-  <!-- Soft Emerald Canopy Mist -->
+  <!-- Soft Lifeblood Canopy Mist -->
   <ellipse cx="320" cy="110" rx="420" ry="180" fill="url(#canopyMist)"/>
 
   <!-- Minimal Contribution Count Top-Right -->
   <text x="802" y="28" text-anchor="end" class="hud-count">{commits_fmt}</text>
 
-  <!-- LUSH OVERHEAD HANGING VINES & LUMINOUS GREENPATH / SILKSONG FLORA -->
+  <!-- LUSH OVERHEAD HANGING VINES & BIOLUMINESCENT LIFEBLOOD BLUE FLORA -->
   <g class="vine-sway-a" fill="none" stroke-linecap="round">
-    <path d="M 38 10 C 44 46, 26 78, 36 126" stroke="#134e3e" stroke-width="2.6"/>
-    <path d="M 78 10 C 86 40, 74 68, 84 96" stroke="#1b6b53" stroke-width="1.9"/>
-    <path d="M 142 10 C 136 38, 150 56, 144 82" stroke="#155e49" stroke-width="1.6"/>
-    <path d="M 218 10 C 224 28, 214 44, 222 64" stroke="#145342" stroke-width="1.4"/>
-    <ellipse cx="35" cy="48" rx="7.5" ry="3" transform="rotate(-30 35 48)" fill="#1c7c5d"/>
-    <ellipse cx="42" cy="76" rx="7" ry="2.8" transform="rotate(24 42 76)" fill="#229671"/>
-    <ellipse cx="31" cy="102" rx="6.5" ry="2.6" transform="rotate(-26 31 102)" fill="#186b51"/>
-    <ellipse cx="82" cy="52" rx="6.5" ry="2.5" transform="rotate(28 82 52)" fill="#229671"/>
-    <ellipse cx="78" cy="74" rx="5.5" ry="2.2" transform="rotate(-24 78 74)" fill="#1c7c5d"/>
-    <ellipse cx="144" cy="46" rx="6" ry="2.3" transform="rotate(-24 144 46)" fill="#1c7c5d"/>
-    <ellipse cx="220" cy="36" rx="5" ry="2" transform="rotate(24 220 36)" fill="#1f8464"/>
-    <!-- Hanging Silksong crimson blossom & glowing emerald buds -->
-    <path d="M 32 124 Q 36 135 40 124 Q 36 128 32 124 Z" fill="#f43f5e" filter="url(#softGlow)"/>
-    <circle cx="84" cy="98" r="2.7" fill="#6ee7b7" filter="url(#softGlow)"/>
-    <circle cx="144" cy="84" r="2.3" fill="#a7f3d0" filter="url(#softGlow)"/>
-    <circle cx="222" cy="66" r="2.0" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <path d="M 38 10 C 44 46, 26 78, 36 126" stroke="#113c63" stroke-width="2.6"/>
+    <path d="M 78 10 C 86 40, 74 68, 84 96" stroke="#185485" stroke-width="1.9"/>
+    <path d="M 142 10 C 136 38, 150 56, 144 82" stroke="#134875" stroke-width="1.6"/>
+    <path d="M 218 10 C 224 28, 214 44, 222 64" stroke="#124069" stroke-width="1.4"/>
+    <ellipse cx="35" cy="48" rx="7.5" ry="3" transform="rotate(-30 35 48)" fill="#1b679e"/>
+    <ellipse cx="42" cy="76" rx="7" ry="2.8" transform="rotate(24 42 76)" fill="#2480bd"/>
+    <ellipse cx="31" cy="102" rx="6.5" ry="2.6" transform="rotate(-26 31 102)" fill="#16588a"/>
+    <ellipse cx="82" cy="52" rx="6.5" ry="2.5" transform="rotate(28 82 52)" fill="#2480bd"/>
+    <ellipse cx="78" cy="74" rx="5.5" ry="2.2" transform="rotate(-24 78 74)" fill="#1b679e"/>
+    <ellipse cx="144" cy="46" rx="6" ry="2.3" transform="rotate(-24 144 46)" fill="#1b679e"/>
+    <ellipse cx="220" cy="36" rx="5" ry="2" transform="rotate(24 220 36)" fill="#1f74ad"/>
+    <!-- Hanging Lifeblood & glowing crystal buds -->
+    <path d="M 32 124 Q 36 135 40 124 Q 36 128 32 124 Z" fill="#38bdf8" filter="url(#softGlow)"/>
+    <circle cx="84" cy="98" r="2.7" fill="#7dd3fc" filter="url(#softGlow)"/>
+    <circle cx="144" cy="84" r="2.3" fill="#bae6fd" filter="url(#softGlow)"/>
+    <circle cx="222" cy="66" r="2.0" fill="#7dd3fc" filter="url(#softGlow)"/>
   </g>
   <g class="vine-sway-b" fill="none" stroke-linecap="round">
-    <path d="M 310 10 C 316 32, 306 50, 314 70" stroke="#145342" stroke-width="1.6"/>
-    <path d="M 435 10 C 429 26, 440 40, 434 56" stroke="#145342" stroke-width="1.4"/>
-    <path d="M 555 10 C 549 28, 561 42, 555 60" stroke="#145342" stroke-width="1.4"/>
-    <path d="M 702 10 C 708 36, 696 58, 706 88" stroke="#1b6b53" stroke-width="1.8"/>
-    <path d="M 832 10 C 824 44, 844 76, 834 124" stroke="#134e3e" stroke-width="2.5"/>
-    <path d="M 868 10 C 864 50, 878 86, 868 146" stroke="#17614c" stroke-width="2.3"/>
-    <ellipse cx="312" cy="42" rx="5.5" ry="2.2" transform="rotate(26 312 42)" fill="#1f8464"/>
-    <ellipse cx="436" cy="34" rx="5" ry="2" transform="rotate(-24 436 34)" fill="#1b7557"/>
-    <ellipse cx="702" cy="48" rx="6" ry="2.4" transform="rotate(-26 702 48)" fill="#1f8464"/>
-    <ellipse cx="836" cy="56" rx="7" ry="2.8" transform="rotate(28 836 56)" fill="#229671"/>
-    <ellipse cx="830" cy="92" rx="6.5" ry="2.5" transform="rotate(-24 830 92)" fill="#1a7457"/>
-    <ellipse cx="872" cy="76" rx="7" ry="2.8" transform="rotate(-28 872 76)" fill="#229671"/>
-    <ellipse cx="866" cy="112" rx="6.5" ry="2.5" transform="rotate(24 866 112)" fill="#1c7c5d"/>
-    <path d="M 864 144 Q 868 155 872 144 Q 868 148 864 144 Z" fill="#f43f5e" filter="url(#softGlow)"/>
-    <circle cx="706" cy="90" r="2.4" fill="#6ee7b7" filter="url(#softGlow)"/>
-    <circle cx="314" cy="72" r="2.0" fill="#6ee7b7" filter="url(#softGlow)"/>
+    <path d="M 310 10 C 316 32, 306 50, 314 70" stroke="#124069" stroke-width="1.6"/>
+    <path d="M 435 10 C 429 26, 440 40, 434 56" stroke="#124069" stroke-width="1.4"/>
+    <path d="M 555 10 C 549 28, 561 42, 555 60" stroke="#124069" stroke-width="1.4"/>
+    <path d="M 702 10 C 708 36, 696 58, 706 88" stroke="#185485" stroke-width="1.8"/>
+    <path d="M 832 10 C 824 44, 844 76, 834 124" stroke="#113c63" stroke-width="2.5"/>
+    <path d="M 868 10 C 864 50, 878 86, 868 146" stroke="#154d7d" stroke-width="2.3"/>
+    <ellipse cx="312" cy="42" rx="5.5" ry="2.2" transform="rotate(26 312 42)" fill="#1f74ad"/>
+    <ellipse cx="436" cy="34" rx="5" ry="2" transform="rotate(-24 436 34)" fill="#1a6396"/>
+    <ellipse cx="702" cy="48" rx="6" ry="2.4" transform="rotate(-26 702 48)" fill="#1f74ad"/>
+    <ellipse cx="836" cy="56" rx="7" ry="2.8" transform="rotate(28 836 56)" fill="#2480bd"/>
+    <ellipse cx="830" cy="92" rx="6.5" ry="2.5" transform="rotate(-24 830 92)" fill="#185f91"/>
+    <ellipse cx="872" cy="76" rx="7" ry="2.8" transform="rotate(-28 872 76)" fill="#2480bd"/>
+    <ellipse cx="866" cy="112" rx="6.5" ry="2.5" transform="rotate(24 866 112)" fill="#1b679e"/>
+    <path d="M 864 144 Q 868 155 872 144 Q 868 148 864 144 Z" fill="#38bdf8" filter="url(#softGlow)"/>
+    <circle cx="706" cy="90" r="2.4" fill="#7dd3fc" filter="url(#softGlow)"/>
+    <circle cx="314" cy="72" r="2.0" fill="#7dd3fc" filter="url(#softGlow)"/>
   </g>
 
-  <!-- Abyssal Rift Behind Shade Lord -->
+  <!-- Abyssal Rift Behind Void Beast -->
   <g transform="translate(602, 198)">
     <ellipse cx="0" cy="0" rx="235" ry="155" fill="url(#abyssRift)" class="phase-rift"/>
   </g>
 
-  <!-- Writhing Void Tendrils Behind Shade Lord -->
+  <!-- Writhing Void Tendrils -->
   <g class="phase-boss">
     <g class="tendril-l" fill="none" stroke-linecap="round">
-      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#0c1222" stroke-width="11"/>
-      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4"/>
-      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#0c1222" stroke-width="9"/>
-      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
+      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#0b1124" stroke-width="11"/>
+      <path d="M 495 270 C 445 248, 428 194, 395 164" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4"/>
+      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#0b1124" stroke-width="9"/>
+      <path d="M 510 298 C 455 294, 420 260, 374 254" stroke="#6366f1" stroke-opacity="0.38" stroke-width="1.2"/>
     </g>
     <g class="tendril-r" fill="none" stroke-linecap="round">
-      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#0c1222" stroke-width="11"/>
-      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4"/>
-      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#0c1222" stroke-width="9"/>
-      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#6366f1" stroke-opacity="0.35" stroke-width="1.2"/>
+      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#0b1124" stroke-width="11"/>
+      <path d="M 708 270 C 758 246, 778 192, 812 160" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4"/>
+      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#0b1124" stroke-width="9"/>
+      <path d="M 694 300 C 750 294, 786 264, 834 252" stroke="#6366f1" stroke-opacity="0.38" stroke-width="1.2"/>
     </g>
   </g>
 
@@ -723,71 +733,71 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
 
   <!-- Minimal Boss Mark removed — pure visual storytelling -->
 
-  <!-- Mossy Ruin Pillar on Left (for Batman!) -->
+  <!-- Ruin Pillar on Left (for Batman!) with Lifeblood Blue Ivy -->
   <g>
-    <path d="M 30 370 L 34 258 L 88 258 L 94 370 Z" fill="url(#pillarStone)" stroke="#24383b" stroke-width="1"/>
-    <rect x="26" y="250" width="68" height="11" rx="2" fill="#1b2c30" stroke="#2c4947" stroke-width="1"/>
-    <!-- Creeping moss & ivy over Batman's pillar -->
-    <path d="M 28 254 C 38 264, 52 256, 62 266 C 72 258, 82 266, 92 256 L 92 250 L 28 250 Z" fill="#186049"/>
-    <path d="M 42 260 C 46 286, 38 308, 46 336" fill="none" stroke="#1e7a5c" stroke-width="1.8"/>
-    <ellipse cx="44" cy="284" rx="5.5" ry="2.2" transform="rotate(-25 44 284)" fill="#2aa37c"/>
-    <ellipse cx="42" cy="312" rx="5" ry="2" transform="rotate(26 42 312)" fill="#229671"/>
-    <!-- Glowing greenpath mushrooms at base of pillar -->
-    <path d="M 88 356 Q 94 344 100 356 Z" fill="#34d399" opacity="0.75" filter="url(#softGlow)"/>
-    <line x1="94" y1="356" x2="94" y2="365" stroke="#a7f3d0" stroke-width="1.6"/>
+    <path d="M 30 370 L 34 258 L 88 258 L 94 370 Z" fill="url(#pillarStone)" stroke="#213c5e" stroke-width="1"/>
+    <rect x="26" y="250" width="68" height="11" rx="2" fill="#162842" stroke="#284c78" stroke-width="1"/>
+    <!-- Creeping Lifeblood-blue moss & ivy over Batman's pillar -->
+    <path d="M 28 254 C 38 264, 52 256, 62 266 C 72 258, 82 266, 92 256 L 92 250 L 28 250 Z" fill="#154975"/>
+    <path d="M 42 260 C 46 286, 38 308, 46 336" fill="none" stroke="#1d659c" stroke-width="1.8"/>
+    <ellipse cx="44" cy="284" rx="5.5" ry="2.2" transform="rotate(-25 44 284)" fill="#2a86c4"/>
+    <ellipse cx="42" cy="312" rx="5" ry="2" transform="rotate(26 42 312)" fill="#2274b0"/>
+    <!-- Glowing Lifeblood mushrooms at base of pillar -->
+    <path d="M 88 356 Q 94 344 100 356 Z" fill="#38bdf8" opacity="0.8" filter="url(#softGlow)"/>
+    <line x1="94" y1="356" x2="94" y2="365" stroke="#bae6fd" stroke-width="1.6"/>
   </g>
 
-  <!-- LUSH MOSSY GROTTO FLOOR & BACKGROUND FERNS -->
-  <path d="M 16 364 Q 140 348 290 360 Q 520 374 884 356 L 884 398 L 16 398 Z" fill="url(#mossGround)" stroke="#1d4d3e" stroke-width="1.2"/>
-  <path d="M 18 366 Q 140 350 290 362 Q 520 376 882 358" fill="none" stroke="#2aa37c" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- LUSH TWILIGHT BLUE GROTTO FLOOR & BACKGROUND FERNS -->
+  <path d="M 16 364 Q 140 348 290 360 Q 520 374 884 356 L 884 398 L 16 398 Z" fill="url(#mossGround)" stroke="#1a426e" stroke-width="1.2"/>
+  <path d="M 18 366 Q 140 350 290 362 Q 520 376 882 358" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2"/>
 
-  <!-- Lush Overgrown Moss Bushes Along Floor -->
-  <g fill="#0e3428" stroke="#1e6b53" stroke-opacity="0.55" stroke-width="1">
+  <!-- Lush Overgrown Lifeblood-Blue Bushes Along Floor -->
+  <g fill="#0c2542" stroke="#1c568a" stroke-opacity="0.58" stroke-width="1">
     <path d="M 248 364 C 254 342, 274 336, 286 346 C 296 334, 318 338, 326 364 Z"/>
     <path d="M 520 370 C 528 352, 546 348, 558 356 C 568 346, 588 350, 594 370 Z"/>
     <path d="M 730 364 C 738 338, 764 330, 782 342 C 796 326, 830 330, 846 350 C 858 340, 876 344, 882 362 L 730 364 Z"/>
   </g>
 
-  <!-- Swaying Greenpath Ferns, Tall Grass & Scarlet Silksong Blossoms -->
+  <!-- Swaying Twilight-Blue Ferns, Reeds & Glowing Lifeblood Buds -->
   <g class="fern-sway" stroke-linecap="round">
     <!-- Left-mid fern cluster -->
-    <path d="M 110 366 C 102 342, 92 328, 80 322" fill="none" stroke="#1e7c5d" stroke-width="2"/>
-    <path d="M 114 366 C 118 340, 128 326, 138 322" fill="none" stroke="#229671" stroke-width="1.8"/>
-    <!-- Center-left lush fern & crimson Silksong flower -->
-    <path d="M 278 364 C 266 340, 256 326, 240 320" fill="none" stroke="#1b7557" stroke-width="2.2"/>
-    <path d="M 282 364 C 284 336, 294 322, 308 314" fill="none" stroke="#25a27a" stroke-width="2"/>
-    <path d="M 286 364 C 298 346, 312 338, 326 336" fill="none" stroke="#1a6b51" stroke-width="1.7"/>
-    <ellipse cx="262" cy="336" rx="6" ry="2.2" transform="rotate(-35 262 336)" fill="#2bb589"/>
-    <ellipse cx="292" cy="332" rx="6" ry="2.2" transform="rotate(32 292 332)" fill="#2bb589"/>
-    <path d="M 304 313 Q 310 304 316 313 Q 310 318 304 313 Z" fill="#f43f5e" filter="url(#softGlow)"/>
-    <!-- Mid-right moss tuft, fern & tall reeds -->
-    <path d="M 418 370 C 412 348, 404 338, 396 334" fill="none" stroke="#1b7054" stroke-width="1.7"/>
-    <path d="M 424 370 C 428 346, 436 334, 446 328" fill="none" stroke="#229671" stroke-width="1.8"/>
-    <circle cx="446" cy="327" r="2.2" fill="#6ee7b7" filter="url(#softGlow)"/>
-    <path d="M 556 370 C 546 348, 536 338, 524 332" fill="none" stroke="#1b7054" stroke-width="1.8"/>
-    <path d="M 562 370 C 566 346, 578 334, 592 328" fill="none" stroke="#229671" stroke-width="1.8"/>
-    <circle cx="592" cy="328" r="2.2" fill="#6ee7b7" filter="url(#softGlow)"/>
-    <path d="M 664 366 C 658 344, 648 334, 638 328" fill="none" stroke="#1b7054" stroke-width="1.7"/>
-    <path d="M 670 366 C 676 342, 688 332, 698 326" fill="none" stroke="#25a27a" stroke-width="1.8"/>
-    <path d="M 694 326 Q 699 318 704 326 Q 699 330 694 326 Z" fill="#fb7185" filter="url(#softGlow)"/>
-    <!-- Right lush fern thicket & crimson blooms -->
-    <path d="M 785 364 C 774 336, 760 320, 744 314" fill="none" stroke="#1b7557" stroke-width="2.3"/>
-    <path d="M 792 364 C 796 332, 810 314, 828 306" fill="none" stroke="#25a27a" stroke-width="2.2"/>
-    <path d="M 800 364 C 818 342, 836 332, 856 328" fill="none" stroke="#1a6b51" stroke-width="2"/>
-    <ellipse cx="766" cy="330" rx="7" ry="2.5" transform="rotate(-32 766 330)" fill="#2bb589"/>
-    <ellipse cx="808" cy="324" rx="7" ry="2.5" transform="rotate(30 808 324)" fill="#2bb589"/>
-    <ellipse cx="834" cy="340" rx="6" ry="2.3" transform="rotate(20 834 340)" fill="#229671"/>
-    <path d="M 824 305 Q 830 296 836 305 Q 830 310 824 305 Z" fill="#f43f5e" filter="url(#softGlow)"/>
-    <path d="M 740 314 Q 745 306 750 314 Q 745 318 740 314 Z" fill="#fb7185" filter="url(#softGlow)"/>
+    <path d="M 110 366 C 102 342, 92 328, 80 322" fill="none" stroke="#1b6599" stroke-width="2"/>
+    <path d="M 114 366 C 118 340, 128 326, 138 322" fill="none" stroke="#227cb8" stroke-width="1.8"/>
+    <!-- Center-left lush fern & glowing Lifeblood flower -->
+    <path d="M 278 364 C 266 340, 256 326, 240 320" fill="none" stroke="#195c8c" stroke-width="2.2"/>
+    <path d="M 282 364 C 284 336, 294 322, 308 314" fill="none" stroke="#2689c9" stroke-width="2"/>
+    <path d="M 286 364 C 298 346, 312 338, 326 336" fill="none" stroke="#185482" stroke-width="1.7"/>
+    <ellipse cx="262" cy="336" rx="6" ry="2.2" transform="rotate(-35 262 336)" fill="#2c9bd9"/>
+    <ellipse cx="292" cy="332" rx="6" ry="2.2" transform="rotate(32 292 332)" fill="#2c9bd9"/>
+    <path d="M 304 313 Q 310 304 316 313 Q 310 318 304 313 Z" fill="#38bdf8" filter="url(#softGlow)"/>
+    <!-- Mid-right tuft, fern & glowing buds -->
+    <path d="M 418 370 C 412 348, 404 338, 396 334" fill="none" stroke="#185887" stroke-width="1.7"/>
+    <path d="M 424 370 C 428 346, 436 334, 446 328" fill="none" stroke="#227cb8" stroke-width="1.8"/>
+    <circle cx="446" cy="327" r="2.2" fill="#7dd3fc" filter="url(#softGlow)"/>
+    <path d="M 556 370 C 546 348, 536 338, 524 332" fill="none" stroke="#185887" stroke-width="1.8"/>
+    <path d="M 562 370 C 566 346, 578 334, 592 328" fill="none" stroke="#227cb8" stroke-width="1.8"/>
+    <circle cx="592" cy="328" r="2.2" fill="#7dd3fc" filter="url(#softGlow)"/>
+    <path d="M 664 366 C 658 344, 648 334, 638 328" fill="none" stroke="#185887" stroke-width="1.7"/>
+    <path d="M 670 366 C 676 342, 688 332, 698 326" fill="none" stroke="#2689c9" stroke-width="1.8"/>
+    <path d="M 694 326 Q 699 318 704 326 Q 699 330 694 326 Z" fill="#60a5fa" filter="url(#softGlow)"/>
+    <!-- Right lush fern thicket & Lifeblood blooms -->
+    <path d="M 785 364 C 774 336, 760 320, 744 314" fill="none" stroke="#195c8c" stroke-width="2.3"/>
+    <path d="M 792 364 C 796 332, 810 314, 828 306" fill="none" stroke="#2689c9" stroke-width="2.2"/>
+    <path d="M 800 364 C 818 342, 836 332, 856 328" fill="none" stroke="#185482" stroke-width="2"/>
+    <ellipse cx="766" cy="330" rx="7" ry="2.5" transform="rotate(-32 766 330)" fill="#2c9bd9"/>
+    <ellipse cx="808" cy="324" rx="7" ry="2.5" transform="rotate(30 808 324)" fill="#2c9bd9"/>
+    <ellipse cx="834" cy="340" rx="6" ry="2.3" transform="rotate(20 834 340)" fill="#227cb8"/>
+    <path d="M 824 305 Q 830 296 836 305 Q 830 310 824 305 Z" fill="#38bdf8" filter="url(#softGlow)"/>
+    <path d="M 740 314 Q 745 306 750 314 Q 745 318 740 314 Z" fill="#7dd3fc" filter="url(#softGlow)"/>
   </g>
 
-  <!-- Drifting Luminous Moss Spores -->
+  <!-- Drifting Luminous Lifeblood Spores -->
   <g filter="url(#softGlow)">
-    <circle cx="165" cy="336" r="1.8" fill="#6ee7b7" class="spore-a"/>
-    <circle cx="295" cy="328" r="1.6" fill="#fda4af" class="spore-b"/>
-    <circle cx="430" cy="340" r="1.7" fill="#6ee7b7" class="spore-c"/>
-    <circle cx="770" cy="324" r="1.9" fill="#6ee7b7" class="spore-a"/>
-    <circle cx="840" cy="316" r="1.5" fill="#fda4af" class="spore-b"/>
+    <circle cx="165" cy="336" r="1.8" fill="#7dd3fc" class="spore-a"/>
+    <circle cx="295" cy="328" r="1.6" fill="#bae6fd" class="spore-b"/>
+    <circle cx="430" cy="340" r="1.7" fill="#38bdf8" class="spore-c"/>
+    <circle cx="770" cy="324" r="1.9" fill="#7dd3fc" class="spore-a"/>
+    <circle cx="840" cy="316" r="1.5" fill="#bae6fd" class="spore-b"/>
   </g>
 
   <!-- 1. BATMAN (Arkham / Animated Series silhouette perched on mossy pillar, billowing scalloped cape + throwing Batarang!) -->
@@ -847,12 +857,20 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     </g>
   </g>
 
-  <!-- 2. ZOTE THE MIGHTY (clean unbroken twin curved horns, scowl & Life Ender!) -->
+  <!-- 2. ZOTE THE MIGHTY (clean unbroken twin curved horns, scowl & sculpted Life Ender nail!) -->
   <g transform="translate(142, 314)">
     <g class="zote-actor">
-      <!-- Life Ender (his stubby chipped wooden nail raised high!) -->
-      <path d="M 12 18 L 33 2 L 36 4 L 31 9 L 28 8 L 15 22 Z" fill="#a8a29e" stroke="#57534e" stroke-width="0.8"/>
-      <line x1="9" y1="16" x2="16" y2="23" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>
+      <!-- Life Ender (carved broad chipped shellwood nail with wrapped hilt) -->
+      <g transform="translate(12, 20) rotate(-36)">
+        <!-- Handle & pommel -->
+        <rect x="-8" y="-1.8" width="9" height="3.6" rx="1" fill="#57534e" stroke="#292524" stroke-width="0.6"/>
+        <ellipse cx="-8.5" cy="0" rx="2" ry="2.4" fill="#78716c"/>
+        <!-- Cross-collar -->
+        <rect x="0.5" y="-4" width="2.5" height="8" rx="0.8" fill="#a8a29e" stroke="#44403c" stroke-width="0.6"/>
+        <!-- Chipped broad blade -->
+        <path d="M 3 -3.4 L 16 -2.6 L 17.5 -0.8 L 19.5 -2.2 L 28 -1.4 L 33 0 L 28 1.5 L 14 2.4 L 12 0.8 L 10 2.8 L 3 3.4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.65"/>
+        <line x1="4" y1="0" x2="29" y2="0" stroke="#64748b" stroke-width="0.65"/>
+      </g>
       <!-- Zote's tattered dark grey cloak -->
       <path d="M -5 20 C -11 29, -13 38, -13 44 L -5 41 L 1 46 L 7 41 L 13 44 L 14 36 C 14 28, 11 22, 8 20 Z" fill="#1e2636" stroke="#475569" stroke-width="0.9"/>
       <!-- Zote's clean unbroken Hollow Knight vessel mask with smooth curved forked horns -->
@@ -875,19 +893,34 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     </g>
   </g>
 
-  <!-- 3. HORNET — SILKSONG (clean graceful twin crescent horns, crimson cloak, Needle & Silk Strike!) -->
+  <!-- 3. HORNET — SILKSONG (clean crescent horns, crimson cloak & museum-grade Silksong Needle!) -->
   <g transform="translate(216, 292)">
     <g class="hornet-actor">
-      <!-- Hornet's long gleaming Needle & trailing silk thread -->
-      <g class="hornet-needle">
-        <path d="M 12 34 L 74 10 L 80 10 L 76 14 L 15 39 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.7" filter="url(#softGlow)"/>
-        <circle cx="11" cy="37" r="3.2" fill="none" stroke="#f1f5f9" stroke-width="1.4"/>
-        <path d="M 8 39 C -8 46, -12 24, -26 28" fill="none" stroke="#fda4af" stroke-width="1.2" stroke-opacity="0.8"/>
-      </g>
-      <!-- Sweeping Crimson Silksong Cloak -->
-      <path d="M -2 24 C -16 36, -24 52, -26 64 L -12 58 L -3 66 L 6 58 L 16 64 L 22 52 C 19 38, 14 28, 9 24 Z" fill="url(#hornetRed)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="0.9"/>
       <!-- Slender Void legs -->
       <path d="M -2 58 L -3 68 M 6 58 L 7 68" stroke="#070a10" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Sweeping Crimson Silksong Cloak -->
+      <path d="M -2 24 C -16 36, -24 52, -26 64 L -12 58 L -3 66 L 6 58 L 16 64 L 22 52 C 19 38, 14 28, 9 24 Z" fill="url(#hornetRed)" stroke="#fda4af" stroke-opacity="0.45" stroke-width="0.9"/>
+      <!-- Hornet's Iconic Silksong Needle in foreground: elongated teardrop eye-pommel, sculpted tang, dual-bevel steel spire & flowing silk thread -->
+      <g class="hornet-needle">
+        <g transform="translate(8, 42) rotate(-20)">
+          <!-- Flowing translucent blue-white silk thread looped through the Needle's eye -->
+          <path d="M -20 0 C -32 8, -30 -16, -46 -10 C -56 -6, -52 10, -64 6" fill="none" stroke="#bae6fd" stroke-width="1.35" stroke-opacity="0.85" stroke-linecap="round"/>
+          <!-- Iconic elongated oval/teardrop Needle eye pommel -->
+          <path d="M -22 0 C -21 -6, -11 -6.8, -4 -2.4 L -4 2.4 C -11 6.8, -21 6, -22 0 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="0.9"/>
+          <ellipse cx="-13.5" cy="0" rx="5" ry="2.4" fill="#091224" stroke="#94a3b8" stroke-width="0.65"/>
+          <!-- Sculpted tapered hilt & collar ring -->
+          <rect x="-4.5" y="-2.8" width="9.5" height="5.6" rx="1.6" fill="#cbd5e1" stroke="#475569" stroke-width="0.7"/>
+          <path d="M 4.5 -4.8 L 7.8 -3.3 L 7.8 3.3 L 4.5 4.8 Z" fill="#f8fafc" stroke="#64748b" stroke-width="0.65"/>
+          <!-- Long razor-sharp dual-bevel Silksong Needle blade -->
+          <polygon points="7.5,-3.2 78,0 7.5,0" fill="url(#needleUpper)"/>
+          <polygon points="7.5,0 78,0 7.5,3.2" fill="url(#needleLower)"/>
+          <!-- Razor outline & gleaming fuller ridge -->
+          <path d="M 7.5 -3.2 L 78 0 L 7.5 3.2 Z" fill="none" stroke="#94a3b8" stroke-opacity="0.8" stroke-width="0.65"/>
+          <line x1="8.5" y1="0" x2="64" y2="0" stroke="#ffffff" stroke-opacity="0.92" stroke-width="0.75"/>
+          <!-- Tip glint star -->
+          <circle cx="78" cy="0" r="1.7" fill="#ffffff" filter="url(#softGlow)"/>
+        </g>
+      </g>
       <!-- Hornet's clean, unbroken graceful twin crescent horns -->
       <path d="
         M 4 4
@@ -904,22 +937,22 @@ def generate_svg(total_contributions: int, cells: list[dict[str, Any]]) -> str:
     </g>
   </g>
 
-  <!-- Hornet's Silksong Crimson-White Gossamer Needle Slash Wave (flies into Shade Lord at 60%-70%) -->
+  <!-- Hornet's Ice-Blue Silk Needle Slash Wave (flies into Void Beast at 60%-70%) -->
   <g transform="translate(278, 294)">
     <g class="silk-wave" filter="url(#slashGlow)">
       <path d="M -44 0 C -14 -24, 24 -26, 54 0 C 24 26, -14 24, -44 0 Z" fill="url(#silkSlashGrad)"/>
       <path d="M 6 -15 C 24 -12, 38 -5, 56 0 C 38 5, 24 12, 6 15 C 22 5, 22 -5, 6 -15 Z" fill="#ffffff"/>
-      <path d="M -52 -6 C -26 -16, 4 -12, 32 -4" fill="none" stroke="#fda4af" stroke-width="1.4"/>
-      <path d="M -52 6 C -26 16, 4 12, 32 4" fill="none" stroke="#fda4af" stroke-width="1.4"/>
+      <path d="M -52 -6 C -26 -16, 4 -12, 32 -4" fill="none" stroke="#bae6fd" stroke-width="1.4"/>
+      <path d="M -52 6 C -26 16, 4 12, 32 4" fill="none" stroke="#bae6fd" stroke-width="1.4"/>
     </g>
   </g>
 
-  <!-- Silk & Soul Shatter Shockwave -->
+  <!-- Lifeblood & Soul Shatter Shockwave -->
   <g transform="translate(602, 198)">
     <g class="impact-flash">
       <circle cx="0" cy="0" r="95" fill="url(#silkBurstGrad)"/>
-      <circle cx="0" cy="0" r="116" fill="none" stroke="#ffe4e6" stroke-width="2.2" stroke-opacity="0.8"/>
-      <circle cx="0" cy="0" r="74" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <circle cx="0" cy="0" r="116" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-opacity="0.85"/>
+      <circle cx="0" cy="0" r="74" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 8"/>
     </g>
   </g>
 </svg>
