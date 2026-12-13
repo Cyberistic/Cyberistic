@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 26" width="900" height="26" role="presentation">
+  <defs>
+    <linearGradient id="divL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#64748b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="divR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#64748b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="dglow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="60" y="12.4" width="370" height="1.2" fill="url(#divL)"/>
+  <rect x="470" y="12.4" width="370" height="1.2" fill="url(#divR)"/>
+  <path d="M 436 13 L 450 6 L 464 13 L 450 20 Z" fill="none" stroke="#94a3b8" stroke-width="1"/>
+  <polygon points="450,9.5 454,13 450,16.5 446,13" fill="#e0f2fe" filter="url(#dglow)"/>
+  <circle cx="422" cy="13" r="1.4" fill="#5cc8ff" opacity="0.7"/>
+  <circle cx="478" cy="13" r="1.4" fill="#5cc8ff" opacity="0.7"/>
+</svg>
