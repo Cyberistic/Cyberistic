@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/hero-zote.svg" alt="Cyberistic" width="100%" />
+  <img src="./assets/hero-zote-3d.svg" alt="Cyberistic" width="100%" />
 </div>
 
 ### you're probably here for..
